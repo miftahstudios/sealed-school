@@ -1,0 +1,568 @@
+{
+  "batteries": [
+    {
+      "id": "battery-1",
+      "name": "Spare battery #1",
+      "location": "under-stairs-cupboard",
+      "chapter": "chapter1",
+      "position": [
+        35.5,
+        0.95,
+        -29.6
+      ]
+    },
+    {
+      "id": "battery-2",
+      "name": "Spare battery #2",
+      "location": "staff-room-desk",
+      "chapter": "chapter1",
+      "position": [
+        -30.2,
+        0.98,
+        -17.5
+      ]
+    },
+    {
+      "id": "battery-3",
+      "name": "Spare battery #3",
+      "location": "classroom-3a-teacher-desk-drawer",
+      "chapter": "chapter1",
+      "position": [
+        15.5,
+        0.98,
+        -16.15
+      ]
+    },
+    {
+      "id": "battery-4",
+      "name": "Spare battery #4",
+      "location": "locker-alcove-top-of-lockers",
+      "chapter": "chapter1",
+      "position": [
+        21.95,
+        2.18,
+        -30.1
+      ]
+    },
+    {
+      "id": "battery-5",
+      "name": "Spare battery #5",
+      "location": "library-office-desk",
+      "chapter": "chapter2",
+      "position": [
+        103.2,
+        0.98,
+        -22.5
+      ]
+    },
+    {
+      "id": "battery-6",
+      "name": "Spare battery #6",
+      "location": "library-catalogue-drawer",
+      "chapter": "chapter2",
+      "position": [
+        78.2,
+        0.98,
+        -11.2
+      ]
+    },
+    {
+      "id": "battery-7",
+      "name": "Spare battery #7",
+      "location": "landing-window-alcove",
+      "chapter": "chapter2",
+      "position": [
+        77.5,
+        0.98,
+        1
+      ]
+    },
+    {
+      "id": "battery-8",
+      "name": "Spare battery #8",
+      "location": "matron-flat-drawer",
+      "chapter": "chapter3",
+      "position": [
+        172.5,
+        0.98,
+        -34.4
+      ]
+    },
+    {
+      "id": "battery-9",
+      "name": "Spare battery #9",
+      "location": "dormitory-bathroom-shelf",
+      "chapter": "chapter3",
+      "position": [
+        111.2,
+        1.35,
+        -33.2
+      ]
+    },
+    {
+      "id": "battery-10",
+      "name": "Spare battery #10",
+      "location": "landing-linen-cupboard",
+      "chapter": "chapter3",
+      "position": [
+        147.4,
+        1.1,
+        1.2
+      ]
+    },
+    {
+      "id": "battery-11",
+      "name": "Spare battery #11",
+      "location": "kitchen-office-drawer",
+      "chapter": "chapter4",
+      "position": [
+        -65.5,
+        0.98,
+        -56.5
+      ]
+    },
+    {
+      "id": "battery-12",
+      "name": "Spare battery #12",
+      "location": "pantry-top-shelf",
+      "chapter": "chapter4",
+      "position": [
+        -37.2,
+        1.55,
+        -51.2
+      ]
+    },
+    {
+      "id": "battery-13",
+      "name": "Spare battery #13",
+      "location": "science-prep-room",
+      "chapter": "chapter5",
+      "position": [
+        220.5,
+        0.98,
+        4.6
+      ]
+    },
+    {
+      "id": "battery-14",
+      "name": "Spare battery #14",
+      "location": "lab-bench",
+      "chapter": "chapter5",
+      "position": [
+        212,
+        0.98,
+        -51
+      ]
+    }
+  ],
+  "bandages": [
+    {
+      "id": "bandage-1",
+      "name": "Bandage #1",
+      "location": "staff-room-first-aid-box",
+      "chapter": "chapter1",
+      "position": [
+        -24.5,
+        1.32,
+        -19.4
+      ]
+    },
+    {
+      "id": "bandage-2",
+      "name": "Bandage #2",
+      "location": "classroom-3b-first-aid-box",
+      "chapter": "chapter1",
+      "position": [
+        29.55,
+        1.32,
+        -16.2
+      ]
+    },
+    {
+      "id": "bandage-3",
+      "name": "Bandage #3",
+      "location": "library-office-first-aid-box",
+      "chapter": "chapter2",
+      "position": [
+        105.3,
+        1.32,
+        -17.2
+      ]
+    },
+    {
+      "id": "bandage-4",
+      "name": "Bandage #4",
+      "location": "dormitory-bathroom-cabinet",
+      "chapter": "chapter3",
+      "position": [
+        123,
+        1.3,
+        -25.2
+      ]
+    },
+    {
+      "id": "bandage-5",
+      "name": "Bandage #5",
+      "location": "matron-flat",
+      "chapter": "chapter3",
+      "position": [
+        168,
+        1.32,
+        -25
+      ]
+    },
+    {
+      "id": "bandage-6",
+      "name": "Bandage #6",
+      "location": "kitchen-first-aid-box",
+      "chapter": "chapter4",
+      "position": [
+        -48.5,
+        1.32,
+        -22
+      ]
+    },
+    {
+      "id": "bandage-7",
+      "name": "Bandage #7",
+      "location": "prep-room-first-aid-box",
+      "chapter": "chapter5",
+      "position": [
+        209,
+        1.32,
+        6.5
+      ]
+    }
+  ],
+  "tapes": [
+    {
+      "id": "tape-1",
+      "name": "Tape 1",
+      "tape": 1,
+      "label": "1",
+      "location": "entrance-hall-floor-after-s-02",
+      "chapter": "chapter1",
+      "position": [
+        1.25,
+        0.06,
+        3.25
+      ]
+    },
+    {
+      "id": "tape-2",
+      "name": "Tape 2",
+      "tape": 2,
+      "label": "2",
+      "location": "staff-room",
+      "chapter": "chapter1",
+      "position": [
+        -25.7,
+        0.98,
+        -17.8
+      ]
+    },
+    {
+      "id": "tape-3",
+      "name": "Tape 3",
+      "tape": 3,
+      "label": "3",
+      "location": "library-returns-cage",
+      "chapter": "chapter2",
+      "position": [
+        90.4,
+        0.98,
+        -31
+      ]
+    },
+    {
+      "id": "tape-4",
+      "name": "Tape 4",
+      "tape": 4,
+      "label": "4",
+      "location": "library-ceiling-vent",
+      "chapter": "chapter2",
+      "position": [
+        82,
+        3.35,
+        -8.2
+      ]
+    },
+    {
+      "id": "tape-5",
+      "name": "Tape 5",
+      "tape": 5,
+      "label": "5",
+      "location": "library-office-desk",
+      "chapter": "chapter2",
+      "position": [
+        101.4,
+        0.98,
+        -22.8
+      ]
+    },
+    {
+      "id": "tape-6",
+      "name": "Tape 6",
+      "tape": 6,
+      "label": "6",
+      "location": "matron-flat-chair",
+      "chapter": "chapter3",
+      "position": [
+        170,
+        0.75,
+        -30.2
+      ]
+    },
+    {
+      "id": "tape-7",
+      "name": "Tape 7",
+      "tape": 7,
+      "label": "13",
+      "location": "dormitory-bathroom-cubicle-gap",
+      "chapter": "chapter3",
+      "position": [
+        118.2,
+        1,
+        -31
+      ]
+    },
+    {
+      "id": "tape-8",
+      "name": "Tape 8",
+      "tape": 8,
+      "label": "8",
+      "location": "under-dormitory-bed-19",
+      "chapter": "chapter3",
+      "position": [
+        131.2,
+        0.24,
+        -17.75
+      ]
+    },
+    {
+      "id": "tape-9",
+      "name": "Tape 9",
+      "tape": 9,
+      "label": "9",
+      "location": "cold-store",
+      "chapter": "chapter4",
+      "position": [
+        -42,
+        0.98,
+        -35.2
+      ]
+    },
+    {
+      "id": "tape-10",
+      "name": "Tape 10",
+      "tape": 10,
+      "label": "10",
+      "location": "kitchen-office-desk",
+      "chapter": "chapter4",
+      "position": [
+        -65.4,
+        0.98,
+        -55.8
+      ]
+    },
+    {
+      "id": "tape-11",
+      "name": "Tape 11",
+      "tape": 11,
+      "label": "11",
+      "location": "specimens-room-cabinet",
+      "chapter": "chapter5",
+      "position": [
+        196,
+        0.8,
+        -53.2
+      ]
+    },
+    {
+      "id": "tape-12",
+      "name": "Tape 12",
+      "tape": 12,
+      "label": "12",
+      "location": "lab-bench-drawer",
+      "chapter": "chapter5",
+      "position": [
+        222,
+        0.98,
+        -46
+      ]
+    },
+    {
+      "id": "tape-13",
+      "name": "Tape 13",
+      "tape": 13,
+      "label": "13",
+      "location": "under-cellar-register-book",
+      "chapter": "chapter5",
+      "position": [
+        274.35,
+        1.02,
+        -59.55
+      ]
+    }
+  ],
+  "keys": [
+    {
+      "id": "key-brass",
+      "name": "Brass key",
+      "key": "brass",
+      "location": "flooded-corridor-fuse-box-cabinet",
+      "chapter": "chapter1",
+      "position": [
+        -37.82,
+        1.52,
+        -29.25
+      ]
+    },
+    {
+      "id": "key-3c",
+      "name": "Room 3C key",
+      "key": "key3c",
+      "location": "staff-room-hook",
+      "chapter": "chapter1",
+      "position": [
+        -31.78,
+        1.62,
+        -19.6
+      ]
+    },
+    {
+      "id": "key-3b",
+      "name": "Spare 3B key",
+      "key": "spare3b",
+      "location": "classroom-3c-hook",
+      "chapter": "chapter1",
+      "position": [
+        -15.28,
+        1.62,
+        -19.5
+      ]
+    },
+    {
+      "id": "key-stairwell",
+      "name": "Stairwell Key",
+      "key": "stairwell",
+      "location": "under-lesson-bell-room-3b",
+      "chapter": "chapter1",
+      "position": [
+        26,
+        0.98,
+        -16
+      ]
+    },
+    {
+      "id": "key-dormitory",
+      "name": "Dormitory Key",
+      "key": "dormitory",
+      "location": "library-returns-cage",
+      "chapter": "chapter2",
+      "position": [
+        90.2,
+        1.02,
+        -31
+      ]
+    },
+    {
+      "id": "key-dining",
+      "name": "Dining Key",
+      "key": "dining",
+      "location": "with-wake-bell-dormitory-door",
+      "chapter": "chapter3",
+      "position": [
+        144,
+        2.7,
+        -6.2
+      ]
+    },
+    {
+      "id": "key-science",
+      "name": "Science Key",
+      "key": "science",
+      "location": "dining-hall-table",
+      "chapter": "chapter4",
+      "position": [
+        -104.4,
+        0.95,
+        -33
+      ]
+    },
+    {
+      "id": "key-tower",
+      "name": "Tower Key",
+      "key": "tower",
+      "location": "cellar-lectern",
+      "chapter": "chapter5",
+      "position": [
+        273,
+        1.12,
+        -60.3
+      ]
+    }
+  ],
+  "bells": [
+    {
+      "id": "bell-lesson",
+      "name": "Lesson Bell",
+      "bell": 1,
+      "location": "classroom-3b-teacher-desk",
+      "chapter": "chapter1",
+      "position": [
+        26,
+        0.96,
+        -16
+      ]
+    },
+    {
+      "id": "bell-study",
+      "name": "Study Bell",
+      "bell": 2,
+      "location": "library-returns-cage",
+      "chapter": "chapter2",
+      "position": [
+        91.6,
+        0.98,
+        -31.2
+      ]
+    },
+    {
+      "id": "bell-wake",
+      "name": "Wake Bell",
+      "bell": 3,
+      "location": "above-dormitory-door",
+      "chapter": "chapter3",
+      "position": [
+        144,
+        2.72,
+        -6.2
+      ]
+    },
+    {
+      "id": "bell-dinner",
+      "name": "Dinner Bell",
+      "bell": 4,
+      "location": "above-serving-hatch-dining-hall",
+      "chapter": "chapter4",
+      "position": [
+        -73.6,
+        2.55,
+        -33
+      ]
+    },
+    {
+      "id": "bell-lab",
+      "name": "Lab Bell",
+      "bell": 5,
+      "location": "coal-cellar-under-coal",
+      "chapter": "chapter5",
+      "position": [
+        270,
+        0.82,
+        -63.5
+      ]
+    }
+  ]
+}

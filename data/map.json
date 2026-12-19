@@ -1,0 +1,1770 @@
+{
+  "rooms": [
+    {
+      "id": "entrance-steps",
+      "name": "Entrance Steps",
+      "x1": -4.5,
+      "x2": 4.5,
+      "z1": 5,
+      "z2": 13,
+      "lit": true,
+      "outside": true
+    },
+    {
+      "id": "entrance-hall",
+      "name": "Entrance Hall",
+      "x1": -9,
+      "x2": 9,
+      "z1": -30,
+      "z2": 5,
+      "lit": true
+    },
+    {
+      "id": "east-corridor",
+      "name": "East Corridor",
+      "x1": 9,
+      "x2": 38,
+      "z1": -25.5,
+      "z2": -22.5,
+      "lit": true
+    },
+    {
+      "id": "classroom-3a",
+      "name": "Classroom 3A",
+      "x1": 12,
+      "x2": 19,
+      "z1": -22.5,
+      "z2": -15.5,
+      "lit": false
+    },
+    {
+      "id": "locker-alcove",
+      "name": "Locker Alcove",
+      "x1": 20,
+      "x2": 26,
+      "z1": -30.5,
+      "z2": -25.5,
+      "lit": false
+    },
+    {
+      "id": "classroom-3b",
+      "name": "Classroom 3B",
+      "x1": 22,
+      "x2": 30,
+      "z1": -22.5,
+      "z2": -15.5,
+      "lit": false
+    },
+    {
+      "id": "under-stairs-cupboard",
+      "name": "Under-Stairs Cupboard",
+      "x1": 32,
+      "x2": 38,
+      "z1": -30.5,
+      "z2": -25.5,
+      "lit": false
+    },
+    {
+      "id": "west-corridor",
+      "name": "West Corridor",
+      "x1": -38,
+      "x2": -9,
+      "z1": -25.5,
+      "z2": -22.5,
+      "lit": true
+    },
+    {
+      "id": "flooded-corridor",
+      "name": "Flooded Corridor",
+      "x1": -38,
+      "x2": -9,
+      "z1": -29.8,
+      "z2": -27,
+      "lit": false
+    },
+    {
+      "id": "flood-connector",
+      "name": "Flooded Corridor Exit",
+      "x1": -37.5,
+      "x2": -35.5,
+      "z1": -27,
+      "z2": -25.5,
+      "lit": false
+    },
+    {
+      "id": "staff-room",
+      "name": "Staff Room",
+      "x1": -32,
+      "x2": -24,
+      "z1": -22.5,
+      "z2": -15.5,
+      "lit": false
+    },
+    {
+      "id": "classroom-3c",
+      "name": "Classroom 3C",
+      "x1": -22,
+      "x2": -15,
+      "z1": -22.5,
+      "z2": -15.5,
+      "lit": false
+    }
+  ],
+  "doors": [
+    {
+      "id": "front",
+      "room": "entrance-hall",
+      "x": 0,
+      "z": 5,
+      "width": 2.2,
+      "axis": "x",
+      "initial": {
+        "unlocked": true,
+        "open": true
+      }
+    },
+    {
+      "id": "3a",
+      "room": "east-corridor",
+      "x": 15.5,
+      "z": -22.5,
+      "width": 2,
+      "axis": "x",
+      "initial": {
+        "unlocked": true,
+        "open": false
+      }
+    },
+    {
+      "id": "3b",
+      "room": "east-corridor",
+      "x": 26,
+      "z": -22.5,
+      "width": 2,
+      "axis": "x",
+      "initial": {
+        "unlocked": false,
+        "open": false
+      },
+      "glass": true
+    },
+    {
+      "id": "cupboard",
+      "room": "east-corridor",
+      "x": 35.5,
+      "z": -25.5,
+      "width": 2,
+      "axis": "x",
+      "initial": {
+        "unlocked": false,
+        "open": false
+      }
+    },
+    {
+      "id": "3c",
+      "room": "west-corridor",
+      "x": -18.5,
+      "z": -22.5,
+      "width": 2,
+      "axis": "x",
+      "initial": {
+        "unlocked": false,
+        "open": false
+      }
+    },
+    {
+      "id": "staff",
+      "room": "west-corridor",
+      "x": -28,
+      "z": -22.5,
+      "width": 2,
+      "axis": "x",
+      "initial": {
+        "unlocked": false,
+        "open": false
+      }
+    },
+    {
+      "id": "flood_hall",
+      "room": "entrance-hall",
+      "x": -9,
+      "z": -28.1,
+      "width": 1.4,
+      "axis": "z",
+      "initial": {
+        "unlocked": true,
+        "open": false
+      }
+    },
+    {
+      "id": "flood_far",
+      "room": "flooded-corridor",
+      "x": -36.5,
+      "z": -27,
+      "width": 2,
+      "axis": "x",
+      "initial": {
+        "unlocked": false,
+        "open": false
+      }
+    }
+  ],
+  "gate": {
+    "x": -9.35,
+    "z": -24,
+    "width": 3
+  },
+  "hideSpots": [
+    {
+      "id": "locker-1",
+      "kind": "locker",
+      "name": "Locker 1",
+      "x": 20.7,
+      "z": -30.05,
+      "exitX": 20.7,
+      "exitZ": -29.2,
+      "companion": "locker-2"
+    },
+    {
+      "id": "locker-2",
+      "kind": "locker",
+      "name": "Locker 2",
+      "x": 21.95,
+      "z": -30.05,
+      "exitX": 21.95,
+      "exitZ": -29.2,
+      "companion": "locker-1"
+    },
+    {
+      "id": "locker-3",
+      "kind": "locker",
+      "name": "Locker 3",
+      "x": 23.2,
+      "z": -30.05,
+      "exitX": 23.2,
+      "exitZ": -29.2,
+      "companion": "locker-2"
+    },
+    {
+      "id": "cupboard-1",
+      "kind": "cupboard",
+      "name": "Cupboard corner",
+      "x": 35.5,
+      "z": -29.8,
+      "exitX": 35.5,
+      "exitZ": -28.8,
+      "companion": "cupboard-1"
+    },
+    {
+      "id": "3a-1",
+      "kind": "desk",
+      "name": "Under desk 3A-1",
+      "x": 15.5,
+      "z": -21.2,
+      "exitX": 16.3,
+      "exitZ": -21.1,
+      "companion": "3a-2"
+    },
+    {
+      "id": "3a-2",
+      "kind": "desk",
+      "name": "Under desk 3A-2",
+      "x": 15.5,
+      "z": -19.9,
+      "exitX": 16.3,
+      "exitZ": -19.8,
+      "companion": "3a-1"
+    },
+    {
+      "id": "3b-1",
+      "kind": "desk",
+      "name": "Under desk 3B-1",
+      "x": 24.9,
+      "z": -21.5,
+      "exitX": 25.8,
+      "exitZ": -21.4,
+      "companion": "3b-2"
+    },
+    {
+      "id": "3b-2",
+      "kind": "desk",
+      "name": "Under desk 3B-2",
+      "x": 24.9,
+      "z": -20.1,
+      "exitX": 25.8,
+      "exitZ": -20,
+      "companion": "3b-1"
+    },
+    {
+      "id": "lib-table",
+      "kind": "desk",
+      "name": "Under the reading table",
+      "chapter": "chapter2",
+      "x": 66,
+      "z": -30,
+      "exitX": 67.2,
+      "exitZ": -29.8,
+      "companion": "lib-curtain"
+    },
+    {
+      "id": "lib-curtain",
+      "kind": "curtain",
+      "name": "Behind the stack curtain",
+      "chapter": "chapter2",
+      "x": 93,
+      "z": -9,
+      "exitX": 92,
+      "exitZ": -9.8,
+      "companion": "lib-table"
+    },
+    {
+      "id": "lib-office-desk",
+      "kind": "desk",
+      "name": "Under the office desk",
+      "chapter": "chapter2",
+      "x": 102,
+      "z": -22,
+      "exitX": 103.5,
+      "exitZ": -21.5,
+      "companion": "lib-office-desk"
+    },
+    {
+      "id": "dorm-bed4",
+      "kind": "bed",
+      "name": "Under bed 4",
+      "chapter": "chapter3",
+      "x": 130.5,
+      "z": -13.85,
+      "exitX": 133,
+      "exitZ": -13.4,
+      "companion": "dorm-bed8"
+    },
+    {
+      "id": "dorm-bed8",
+      "kind": "bed",
+      "name": "Under bed 8",
+      "chapter": "chapter3",
+      "x": 130.5,
+      "z": -21.65,
+      "exitX": 133,
+      "exitZ": -21.2,
+      "companion": "dorm-bed4"
+    },
+    {
+      "id": "dorm-bed11",
+      "kind": "bed",
+      "name": "Under bed 11",
+      "chapter": "chapter3",
+      "x": 130.5,
+      "z": -27.5,
+      "exitX": 133,
+      "exitZ": -27.1,
+      "companion": "dorm-bed8"
+    },
+    {
+      "id": "dorm-bed14",
+      "kind": "bed",
+      "name": "Under bed 14",
+      "chapter": "chapter3",
+      "x": 159.5,
+      "z": -8,
+      "exitX": 157,
+      "exitZ": -7.8,
+      "companion": "dorm-bed19"
+    },
+    {
+      "id": "dorm-bed19",
+      "kind": "bed",
+      "name": "Under bed 19",
+      "chapter": "chapter3",
+      "x": 159.5,
+      "z": -17.75,
+      "exitX": 157,
+      "exitZ": -17.3,
+      "companion": "dorm-bed14"
+    },
+    {
+      "id": "dorm-bed22",
+      "kind": "bed",
+      "name": "Under bed 22",
+      "chapter": "chapter3",
+      "x": 159.5,
+      "z": -23.6,
+      "exitX": 157,
+      "exitZ": -23.2,
+      "companion": "dorm-bed19"
+    },
+    {
+      "id": "dorm-bath-door",
+      "kind": "curtain",
+      "name": "Behind the bathroom door",
+      "chapter": "chapter3",
+      "x": 109.4,
+      "z": -28.4,
+      "exitX": 111.5,
+      "exitZ": -28.8,
+      "companion": "dorm-bath-door"
+    },
+    {
+      "id": "ch4-cold-rack",
+      "kind": "curtain",
+      "name": "Behind the cold-store curtain",
+      "chapter": "chapter4",
+      "x": -45,
+      "z": -31,
+      "exitX": -43.2,
+      "exitZ": -31,
+      "companion": "ch4-cold-rack"
+    },
+    {
+      "id": "ch4-pantry-shelf",
+      "kind": "curtain",
+      "name": "Behind the pantry shelving",
+      "chapter": "chapter4",
+      "x": -45,
+      "z": -44,
+      "exitX": -43,
+      "exitZ": -44,
+      "companion": "ch4-pantry-shelf"
+    },
+    {
+      "id": "ch4-office-desk",
+      "kind": "desk",
+      "name": "Under the office desk",
+      "chapter": "chapter4",
+      "x": -70.5,
+      "z": -58,
+      "exitX": -69.5,
+      "exitZ": -57,
+      "companion": "ch4-office-desk"
+    },
+    {
+      "id": "ch5-spec-table",
+      "kind": "desk",
+      "name": "Under the specimen table",
+      "chapter": "chapter5",
+      "x": 200,
+      "z": -44,
+      "exitX": 201.5,
+      "exitZ": -43.2,
+      "companion": "ch5-spec-table"
+    },
+    {
+      "id": "ch5-lab-bench",
+      "kind": "desk",
+      "name": "Behind the lab bench",
+      "chapter": "chapter5",
+      "x": 211,
+      "z": -48,
+      "exitX": 212.5,
+      "exitZ": -47.2,
+      "companion": "ch5-lab-bench"
+    },
+    {
+      "id": "ch5-prep-cupboard",
+      "kind": "cupboard",
+      "name": "In the prep cupboard",
+      "chapter": "chapter5",
+      "x": 220.5,
+      "z": 6.2,
+      "exitX": 219,
+      "exitZ": 5.2,
+      "companion": "ch5-prep-cupboard"
+    },
+    {
+      "id": "ch5-hall-curtain",
+      "kind": "curtain",
+      "name": "Behind the corridor curtain",
+      "chapter": "chapter5",
+      "x": 192,
+      "z": -10,
+      "exitX": 193.2,
+      "exitZ": -9.2,
+      "companion": "ch5-hall-curtain"
+    }
+  ],
+  "shutLocker": {
+    "x": 24.45,
+    "z": -30.05
+  },
+  "panicSpots": {
+    "entrance-hall": {
+      "name": "group-photo spot",
+      "x": 0,
+      "z": -2
+    },
+    "east-corridor": {
+      "name": "Locker Alcove",
+      "x": 21.95,
+      "z": -27.2
+    },
+    "locker-alcove": {
+      "name": "Locker Alcove",
+      "x": 21.95,
+      "z": -27.2
+    },
+    "staff-room": {
+      "name": "telephone",
+      "x": -28,
+      "z": -17.8
+    },
+    "classroom-3a": {
+      "name": "teacher's desk",
+      "x": 15.5,
+      "z": -16.6
+    },
+    "classroom-3c": {
+      "name": "blackboard",
+      "x": -18.5,
+      "z": -16.3
+    },
+    "west-corridor": {
+      "name": "barred gate",
+      "x": -10.3,
+      "z": -24
+    },
+    "flooded-corridor": {
+      "name": "barred gate",
+      "x": -10.3,
+      "z": -24
+    },
+    "flood-connector": {
+      "name": "barred gate",
+      "x": -10.3,
+      "z": -24
+    },
+    "landing2": {
+      "name": "returns cage",
+      "x": 89,
+      "z": -30
+    },
+    "library-main": {
+      "name": "returns cage",
+      "x": 89,
+      "z": -30
+    },
+    "library-office": {
+      "name": "office desk",
+      "x": 102,
+      "z": -21
+    },
+    "landing3": {
+      "name": "bed 14",
+      "x": 157.2,
+      "z": -8
+    },
+    "dorm-main": {
+      "name": "bed 14",
+      "x": 157.2,
+      "z": -8
+    },
+    "bathroom": {
+      "name": "bed 14",
+      "x": 157.2,
+      "z": -8
+    },
+    "matron-flat": {
+      "name": "matron's chair",
+      "x": 170,
+      "z": -29
+    },
+    "dining-hall": {
+      "name": "guest place setting",
+      "x": -101.6,
+      "z": -35.9
+    },
+    "kitchens": {
+      "name": "cold store door",
+      "x": -45,
+      "z": -31
+    },
+    "pantry": {
+      "name": "cold store door",
+      "x": -45,
+      "z": -31
+    },
+    "cold-store": {
+      "name": "cold store door",
+      "x": -45,
+      "z": -31
+    },
+    "scullery": {
+      "name": "cold store door",
+      "x": -45,
+      "z": -31
+    },
+    "flour-store": {
+      "name": "cold store door",
+      "x": -45,
+      "z": -31
+    },
+    "kitchen-office": {
+      "name": "cold store door",
+      "x": -45,
+      "z": -31
+    },
+    "science-hall": {
+      "name": "specimens room door",
+      "x": 196,
+      "z": -41
+    },
+    "specimens": {
+      "name": "specimens room door",
+      "x": 196,
+      "z": -41
+    },
+    "lab": {
+      "name": "specimens room door",
+      "x": 196,
+      "z": -41
+    },
+    "valve-room": {
+      "name": "specimens room door",
+      "x": 196,
+      "z": -41
+    },
+    "prep-room": {
+      "name": "specimens room door",
+      "x": 196,
+      "z": -41
+    },
+    "cellar-stairs": {
+      "name": "cellar stairs",
+      "x": 265,
+      "z": -40
+    },
+    "coal-cellar": {
+      "name": "cellar stairs",
+      "x": 265,
+      "z": -40
+    },
+    "tower-base": {
+      "name": "tower base",
+      "x": 335,
+      "z": -11
+    },
+    "tower-stairs": {
+      "name": "tower base",
+      "x": 335,
+      "z": -11
+    },
+    "bell-chamber": {
+      "name": "tower base",
+      "x": 335,
+      "z": -11
+    }
+  },
+  "patrolPoints": [
+    {
+      "x": -31,
+      "z": -24
+    },
+    {
+      "x": -18,
+      "z": -24
+    },
+    {
+      "x": -5,
+      "z": -24
+    },
+    {
+      "x": 0,
+      "z": -24
+    },
+    {
+      "x": 5,
+      "z": -24
+    },
+    {
+      "x": 11,
+      "z": -24
+    },
+    {
+      "x": 18.5,
+      "z": -24
+    },
+    {
+      "x": 23,
+      "z": -26.8
+    },
+    {
+      "x": 68,
+      "z": -16
+    },
+    {
+      "x": 78,
+      "z": -12
+    },
+    {
+      "x": 87,
+      "z": -22
+    },
+    {
+      "x": 90,
+      "z": -29
+    },
+    {
+      "x": 86,
+      "z": -24
+    },
+    {
+      "x": 80,
+      "z": -14
+    },
+    {
+      "x": 75.8,
+      "z": -8
+    },
+    {
+      "x": 76,
+      "z": -3
+    },
+    {
+      "x": 72,
+      "z": -11
+    },
+    {
+      "x": 95.8,
+      "z": -20
+    },
+    {
+      "x": 144,
+      "z": -2
+    },
+    {
+      "x": 144,
+      "z": -6.5
+    },
+    {
+      "x": 144,
+      "z": -27
+    },
+    {
+      "x": 129,
+      "z": -29
+    },
+    {
+      "x": 144,
+      "z": -29
+    },
+    {
+      "x": 160,
+      "z": -31
+    },
+    {
+      "x": 144,
+      "z": -31
+    },
+    {
+      "x": -84,
+      "z": -33
+    },
+    {
+      "x": -74,
+      "z": -33.4
+    },
+    {
+      "x": -70,
+      "z": -26.2
+    },
+    {
+      "x": -58,
+      "z": -33
+    },
+    {
+      "x": -41.5,
+      "z": -47
+    },
+    {
+      "x": -41,
+      "z": -35
+    },
+    {
+      "x": -41,
+      "z": -24
+    },
+    {
+      "x": -68,
+      "z": -54
+    },
+    {
+      "x": -31,
+      "z": -50
+    },
+    {
+      "x": 214,
+      "z": -28
+    },
+    {
+      "x": 196,
+      "z": -39.5
+    },
+    {
+      "x": 196,
+      "z": -48
+    },
+    {
+      "x": 214,
+      "z": -39.5
+    },
+    {
+      "x": 218,
+      "z": -39.5
+    },
+    {
+      "x": 218,
+      "z": -48
+    },
+    {
+      "x": 237,
+      "z": -39.5
+    },
+    {
+      "x": 215,
+      "z": -7.5
+    },
+    {
+      "x": 335,
+      "z": -6
+    },
+    {
+      "x": 335,
+      "z": -20
+    },
+    {
+      "x": 335,
+      "z": -32
+    },
+    {
+      "x": 335,
+      "z": -44
+    },
+    {
+      "x": 335,
+      "z": -56
+    },
+    {
+      "x": 335,
+      "z": -68
+    }
+  ],
+  "stations": {
+    "groupPhotoSpot": {
+      "x": 0,
+      "z": -2
+    },
+    "photoStep": {
+      "x": 0,
+      "z": 8.6
+    },
+    "recordSpot": {
+      "x": 0.6,
+      "z": 9.6
+    },
+    "frontOutside": {
+      "x": 0,
+      "z": 6.1
+    },
+    "frontInside": {
+      "x": 0,
+      "z": 4.2
+    },
+    "tannoy": {
+      "x": 0,
+      "y": 3.8,
+      "z": -24
+    },
+    "stairsTop": {
+      "x": 0,
+      "y": 2.55,
+      "z": -29.55
+    },
+    "telephone": {
+      "x": -28,
+      "z": -17.3
+    },
+    "fuseBox": {
+      "x": -37.75,
+      "z": -28.45
+    },
+    "keyCabinet": {
+      "x": -37.75,
+      "z": -29.25
+    },
+    "drawer": {
+      "x": -26.2,
+      "z": -21.8
+    },
+    "board3c": {
+      "x": -18.5,
+      "y": 1.75,
+      "z": -15.58
+    },
+    "keyHook3c": {
+      "x": -15.28,
+      "y": 1.62,
+      "z": -19.5
+    },
+    "bell": {
+      "x": 26,
+      "y": 0.96,
+      "z": -16
+    },
+    "register3b": {
+      "x": 26,
+      "z": -22.95
+    }
+  },
+  "extraRooms": [
+    {
+      "id": "landing2",
+      "name": "First-Floor Landing",
+      "zone": "ch2",
+      "x1": 72,
+      "x2": 80,
+      "z1": -6,
+      "z2": 2,
+      "lit": true,
+      "gaps": {
+        "n": [
+          [
+            75,
+            77
+          ]
+        ],
+        "e": [
+          [
+            -3,
+            -1
+          ]
+        ]
+      },
+      "light": [
+        11714739,
+        16,
+        15
+      ]
+    },
+    {
+      "id": "library-main",
+      "name": "Library",
+      "zone": "ch2",
+      "x1": 60,
+      "x2": 96,
+      "z1": -38,
+      "z2": -6,
+      "lit": true,
+      "gaps": {
+        "s": [
+          [
+            75,
+            77
+          ]
+        ],
+        "e": [
+          [
+            -21,
+            -19
+          ]
+        ]
+      },
+      "light": [
+        12371897,
+        24,
+        20
+      ]
+    },
+    {
+      "id": "library-office",
+      "name": "Library Office",
+      "zone": "ch2",
+      "x1": 96,
+      "x2": 106,
+      "z1": -24,
+      "z2": -16,
+      "lit": false,
+      "gaps": {
+        "w": [
+          [
+            -21,
+            -19
+          ]
+        ]
+      },
+      "light": [
+        10070686,
+        10,
+        12
+      ]
+    },
+    {
+      "id": "landing3",
+      "name": "Dormitory Landing",
+      "zone": "ch3",
+      "x1": 140,
+      "x2": 148,
+      "z1": -5,
+      "z2": 2,
+      "lit": true,
+      "gaps": {
+        "n": [
+          [
+            143,
+            145
+          ]
+        ]
+      },
+      "light": [
+        11714739,
+        16,
+        15
+      ]
+    },
+    {
+      "id": "dorm-main",
+      "name": "Dormitory",
+      "zone": "ch3",
+      "x1": 126,
+      "x2": 164,
+      "z1": -35,
+      "z2": -5,
+      "lit": false,
+      "gaps": {
+        "s": [
+          [
+            143,
+            145
+          ]
+        ],
+        "w": [
+          [
+            -30,
+            -28
+          ]
+        ],
+        "e": [
+          [
+            -32,
+            -30
+          ]
+        ]
+      },
+      "light": [
+        8294791,
+        5,
+        12
+      ]
+    },
+    {
+      "id": "bathroom",
+      "name": "Dormitory Bathroom",
+      "zone": "ch3",
+      "x1": 108,
+      "x2": 126,
+      "z1": -34,
+      "z2": -24,
+      "lit": false,
+      "gaps": {
+        "e": [
+          [
+            -30,
+            -28
+          ]
+        ]
+      },
+      "light": [
+        9149066,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "matron-flat",
+      "name": "Matron's Flat",
+      "zone": "ch3",
+      "x1": 164,
+      "x2": 178,
+      "z1": -36,
+      "z2": -24,
+      "lit": false,
+      "gaps": {
+        "w": [
+          [
+            -32,
+            -30
+          ]
+        ]
+      },
+      "light": [
+        10529693,
+        6,
+        11
+      ]
+    },
+    {
+      "id": "dining-hall",
+      "name": "Dining Hall",
+      "zone": "ch4",
+      "x1": -108,
+      "x2": -72,
+      "z1": -44,
+      "z2": -22,
+      "lit": true,
+      "gaps": {
+        "e": [
+          [
+            -27,
+            -25
+          ],
+          [
+            -35,
+            -31
+          ]
+        ]
+      },
+      "light": [
+        12174258,
+        25,
+        20
+      ]
+    },
+    {
+      "id": "kitchens",
+      "name": "Kitchens",
+      "zone": "ch4",
+      "x1": -72,
+      "x2": -46,
+      "z1": -52,
+      "z2": -20,
+      "lit": true,
+      "gaps": {
+        "w": [
+          [
+            -27,
+            -25
+          ],
+          [
+            -35,
+            -31
+          ]
+        ],
+        "e": [
+          [
+            -49,
+            -47
+          ],
+          [
+            -37,
+            -35
+          ],
+          [
+            -24,
+            -22
+          ]
+        ],
+        "n": [
+          [
+            -69,
+            -67
+          ]
+        ]
+      },
+      "light": [
+        11911346,
+        18,
+        16
+      ]
+    },
+    {
+      "id": "pantry",
+      "name": "Pantry",
+      "zone": "ch4",
+      "x1": -46,
+      "x2": -36,
+      "z1": -52,
+      "z2": -42,
+      "lit": false,
+      "gaps": {
+        "w": [
+          [
+            -49,
+            -47
+          ]
+        ],
+        "e": [
+          [
+            -51,
+            -49
+          ]
+        ]
+      },
+      "light": [
+        10070427,
+        8,
+        10
+      ]
+    },
+    {
+      "id": "cold-store",
+      "name": "Cold Store",
+      "zone": "ch4",
+      "x1": -46,
+      "x2": -36,
+      "z1": -40,
+      "z2": -30,
+      "lit": false,
+      "gaps": {
+        "w": [
+          [
+            -37,
+            -35
+          ]
+        ]
+      },
+      "light": [
+        8690576,
+        6,
+        10
+      ]
+    },
+    {
+      "id": "scullery",
+      "name": "Scullery",
+      "zone": "ch4",
+      "x1": -46,
+      "x2": -36,
+      "z1": -28,
+      "z2": -20,
+      "lit": false,
+      "gaps": {
+        "w": [
+          [
+            -24,
+            -22
+          ]
+        ]
+      },
+      "light": [
+        9938843,
+        8,
+        10
+      ]
+    },
+    {
+      "id": "flour-store",
+      "name": "Flour Store",
+      "zone": "ch4",
+      "x1": -36,
+      "x2": -27,
+      "z1": -55,
+      "z2": -45,
+      "lit": false,
+      "gaps": {
+        "w": [
+          [
+            -51,
+            -49
+          ]
+        ]
+      },
+      "light": [
+        10070427,
+        5,
+        9
+      ]
+    },
+    {
+      "id": "kitchen-office",
+      "name": "Kitchen Office",
+      "zone": "ch4",
+      "x1": -72,
+      "x2": -64,
+      "z1": -60,
+      "z2": -52,
+      "lit": false,
+      "gaps": {
+        "s": [
+          [
+            -69,
+            -67
+          ]
+        ]
+      },
+      "light": [
+        10464414,
+        8,
+        10
+      ]
+    },
+    {
+      "id": "science-hall",
+      "name": "Science Wing Landing",
+      "zone": "ch5",
+      "x1": 186,
+      "x2": 242,
+      "z1": -40,
+      "z2": -6,
+      "lit": true,
+      "gaps": {
+        "n": [
+          [
+            195,
+            197
+          ],
+          [
+            217,
+            219
+          ],
+          [
+            236,
+            238
+          ]
+        ],
+        "s": [
+          [
+            214,
+            216
+          ]
+        ]
+      },
+      "light": [
+        11845814,
+        20,
+        18
+      ]
+    },
+    {
+      "id": "specimens",
+      "name": "Specimens Room",
+      "zone": "ch5",
+      "x1": 188,
+      "x2": 204,
+      "z1": -58,
+      "z2": -40,
+      "lit": false,
+      "gaps": {
+        "s": [
+          [
+            195,
+            197
+          ]
+        ]
+      },
+      "light": [
+        8231308,
+        4,
+        10
+      ]
+    },
+    {
+      "id": "lab",
+      "name": "Laboratory",
+      "zone": "ch5",
+      "x1": 208,
+      "x2": 228,
+      "z1": -58,
+      "z2": -40,
+      "lit": false,
+      "gaps": {
+        "s": [
+          [
+            217,
+            219
+          ]
+        ]
+      },
+      "light": [
+        9084304,
+        6,
+        12
+      ]
+    },
+    {
+      "id": "valve-room",
+      "name": "Valve Room",
+      "zone": "ch5",
+      "x1": 232,
+      "x2": 242,
+      "z1": -58,
+      "z2": -40,
+      "lit": false,
+      "gaps": {
+        "s": [
+          [
+            236,
+            238
+          ]
+        ]
+      },
+      "light": [
+        8690318,
+        5,
+        10
+      ]
+    },
+    {
+      "id": "prep-room",
+      "name": "Science Prep Room",
+      "zone": "ch5",
+      "x1": 208,
+      "x2": 222,
+      "z1": -6,
+      "z2": 8,
+      "lit": false,
+      "gaps": {
+        "n": [
+          [
+            214,
+            216
+          ]
+        ],
+        "s": [
+          [
+            214,
+            216
+          ]
+        ]
+      },
+      "light": [
+        10793121,
+        9,
+        11
+      ]
+    },
+    {
+      "id": "cellar-stairs",
+      "name": "Cellar Stairs",
+      "zone": "ch5",
+      "x1": 262,
+      "x2": 268,
+      "z1": -42,
+      "z2": -12,
+      "lit": false,
+      "gaps": {
+        "n": [
+          [
+            262.8,
+            265.2
+          ]
+        ],
+        "s": [
+          [
+            262.8,
+            265.2
+          ]
+        ]
+      },
+      "light": [
+        7892834,
+        2,
+        8
+      ]
+    },
+    {
+      "id": "coal-cellar",
+      "name": "Coal Cellar",
+      "zone": "ch5",
+      "x1": 252,
+      "x2": 286,
+      "z1": -72,
+      "z2": -42,
+      "lit": false,
+      "gaps": {
+        "s": [
+          [
+            262.8,
+            265.2
+          ]
+        ]
+      },
+      "light": [
+        8090984,
+        3,
+        12
+      ]
+    },
+    {
+      "id": "tower-base",
+      "name": "Bell Tower Base",
+      "zone": "finale",
+      "x1": 323,
+      "x2": 345,
+      "z1": -16,
+      "z2": -4,
+      "lit": true,
+      "gaps": {
+        "n": [
+          [
+            331,
+            339
+          ]
+        ]
+      },
+      "light": [
+        11187624,
+        10,
+        12
+      ]
+    },
+    {
+      "id": "tower-stairs",
+      "name": "Bell Tower Stairs",
+      "zone": "finale",
+      "x1": 331,
+      "x2": 339,
+      "z1": -64,
+      "z2": -16,
+      "lit": false,
+      "gaps": {
+        "s": [
+          [
+            331,
+            339
+          ]
+        ],
+        "n": [
+          [
+            331,
+            339
+          ]
+        ]
+      },
+      "light": [
+        9279373,
+        3,
+        10
+      ]
+    },
+    {
+      "id": "bell-chamber",
+      "name": "Bell Chamber",
+      "zone": "finale",
+      "x1": 320,
+      "x2": 350,
+      "z1": -84,
+      "z2": -64,
+      "lit": false,
+      "gaps": {
+        "s": [
+          [
+            331,
+            339
+          ]
+        ]
+      },
+      "light": [
+        10464931,
+        5,
+        15
+      ]
+    }
+  ],
+  "extraDoors": [
+    {
+      "id": "library-office",
+      "zone": "ch2",
+      "x": 96,
+      "z": -20,
+      "width": 2,
+      "axis": "z",
+      "initial": {
+        "unlocked": true,
+        "open": false
+      }
+    },
+    {
+      "id": "dorm-wing",
+      "zone": "ch2",
+      "x": 80,
+      "z": -2,
+      "width": 2,
+      "axis": "z",
+      "initial": {
+        "unlocked": false,
+        "open": false
+      }
+    },
+    {
+      "id": "matron",
+      "zone": "ch3",
+      "x": 164,
+      "z": -31,
+      "width": 2,
+      "axis": "z",
+      "initial": {
+        "unlocked": false,
+        "open": false
+      }
+    },
+    {
+      "id": "kitchen-door",
+      "zone": "ch4",
+      "x": -72,
+      "z": -26,
+      "width": 2,
+      "axis": "z",
+      "initial": {
+        "unlocked": true,
+        "open": false
+      }
+    },
+    {
+      "id": "serving-hatch",
+      "zone": "ch4",
+      "x": -72,
+      "z": -33,
+      "width": 4,
+      "axis": "z",
+      "initial": {
+        "unlocked": false,
+        "open": false
+      }
+    },
+    {
+      "id": "kitchen-office",
+      "zone": "ch4",
+      "x": -68,
+      "z": -52,
+      "width": 2,
+      "axis": "x",
+      "initial": {
+        "unlocked": true,
+        "open": false
+      }
+    },
+    {
+      "id": "specimens",
+      "zone": "ch5",
+      "x": 196,
+      "z": -40,
+      "width": 2,
+      "axis": "x",
+      "initial": {
+        "unlocked": true,
+        "open": false
+      }
+    },
+    {
+      "id": "lab",
+      "zone": "ch5",
+      "x": 218,
+      "z": -40,
+      "width": 2,
+      "axis": "x",
+      "initial": {
+        "unlocked": true,
+        "open": false
+      }
+    },
+    {
+      "id": "valve",
+      "zone": "ch5",
+      "x": 237,
+      "z": -40,
+      "width": 2,
+      "axis": "x",
+      "initial": {
+        "unlocked": true,
+        "open": false
+      }
+    },
+    {
+      "id": "prep",
+      "zone": "ch5",
+      "x": 215,
+      "z": -6,
+      "width": 2,
+      "axis": "x",
+      "initial": {
+        "unlocked": true,
+        "open": false
+      }
+    },
+    {
+      "id": "cellar-fire",
+      "zone": "ch5",
+      "x": 215,
+      "z": 8,
+      "width": 2,
+      "axis": "x",
+      "initial": {
+        "unlocked": false,
+        "open": false
+      }
+    },
+    {
+      "id": "cellar-inner",
+      "zone": "ch5",
+      "x": 264,
+      "z": -42,
+      "width": 2.4,
+      "axis": "x",
+      "initial": {
+        "unlocked": true,
+        "open": true
+      }
+    },
+    {
+      "id": "chamber-door",
+      "zone": "finale",
+      "x": 335,
+      "z": -64,
+      "width": 4,
+      "axis": "x",
+      "initial": {
+        "unlocked": true,
+        "open": false
+      }
+    }
+  ],
+  "saveTelephones": [
+    {
+      "id": "staff-phone",
+      "chapter": "chapter1",
+      "name": "Staff Room telephone",
+      "room": "staff-room",
+      "x": -28,
+      "z": -17.3
+    },
+    {
+      "id": "library-office-phone",
+      "chapter": "chapter2",
+      "name": "Library Office telephone",
+      "room": "library-office",
+      "x": 99.5,
+      "z": -22
+    },
+    {
+      "id": "matron-flat-phone",
+      "chapter": "chapter3",
+      "name": "Matron's Flat telephone",
+      "room": "matron-flat",
+      "x": 167,
+      "z": -33.5
+    },
+    {
+      "id": "kitchen-office-phone",
+      "chapter": "chapter4",
+      "name": "Kitchen Office telephone",
+      "room": "kitchen-office",
+      "x": -70,
+      "z": -54
+    },
+    {
+      "id": "prep-room-phone",
+      "chapter": "chapter5",
+      "name": "Prep Room telephone",
+      "room": "prep-room",
+      "x": 218.5,
+      "z": 5.5
+    },
+    {
+      "id": "tower-base-phone",
+      "chapter": "finale",
+      "name": "Bell Tower Base telephone",
+      "room": "tower-base",
+      "x": 325,
+      "z": -6
+    }
+  ]
+}

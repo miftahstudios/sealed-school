@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>THE SEALED SCHOOL</title>
+  <link rel="stylesheet" href="src/style.css">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="view"></canvas>
+    <div id="fx-camera" class="hidden" aria-hidden="true">
+      <div id="fx-vhs"></div>
+      <div id="fx-grain"></div>
+      <div id="fx-scan"></div>
+      <div id="cam-ui">
+        <div class="cam-rec"><span class="rec-dot"></span> REC <span id="cam-code">AF-01</span></div>
+        <div id="cam-batt">BATT 100%</div>
+        <div class="cam-corner tl"></div><div class="cam-corner tr"></div>
+        <div class="cam-corner bl"></div><div class="cam-corner br"></div>
+        <div class="cam-time" id="cam-time">21:00:00</div>
+      </div>
+    </div>
+    <div id="fx-nose" aria-hidden="true">
+      <div id="fx-static"></div>
+      <div id="fx-nose-light"></div><div id="fx-nose-mid"></div><div id="fx-nose-heavy"></div>
+    </div>
+    <div id="fx-flash" aria-hidden="true"></div>
+    <div id="fx-dark" aria-hidden="true"></div>
+    <div id="fx-fade" aria-hidden="true"></div>
+    <div id="hidden-veil" class="hidden" aria-hidden="true"></div>
+
+    <div id="hud" class="hidden">
+      <div id="hud-objective">
+        <div class="hud-overline">OBJECTIVE</div>
+        <div class="hud-objective-text">FIND THE 5 BELLS. Ring them in register order in the Bell Tower before 6:00 AM — or the school keeps you for the next class.</div>
+        <div id="hud-chapter">PROLOGUE — BREAK-IN</div>
+      </div>
+      <div id="hud-topright">
+        <div id="watch"><div class="watch-brand">MARIAM'S WATCH</div><div class="watch-face"><span id="watch-time">9:00 PM</span></div></div>
+        <div id="hud-counts"><span id="hud-tapes">TAPES 0 / 13</span><span id="hud-bells">BELLS 0 / 5</span></div>
+      </div>
+      <div id="hud-sisters">
+        <div class="portrait" id="portrait-mariam">
+          <div class="portrait-face"><span class="initial">M</span></div>
+          <div class="portrait-info"><div class="portrait-name">MARIAM <span class="age">27</span></div><div class="portrait-role">researcher · controlled</div></div>
+          <div class="handprints" id="marks-mariam"></div>
+        </div>
+        <div class="portrait" id="portrait-afrah">
+          <div class="portrait-face"><span class="initial">A</span></div>
+          <div class="portrait-info"><div class="portrait-name">AFRAH <span class="age">23</span></div><div class="portrait-role">sound recordist · following</div></div>
+          <div class="handprints" id="marks-afrah"></div>
+        </div>
+        <div id="panic-wrap"><div class="meter-label"><span>AFRAH PANIC</span><span id="panic-val">0</span></div><div class="meter"><div id="panic-fill"></div></div><div id="immunity-label" class="hidden">CALM IMMUNITY <span id="immunity-val">60</span> s</div></div>
+        <div id="hud-inventory"></div>
+      </div>
+      <div id="hud-status"></div>
+      <div id="tutorial"><div id="tutorial-title">PROLOGUE TUTORIAL</div><div id="tutorial-body"></div></div>
+      <div id="prompt" class="hidden"><span class="prompt-key">E</span><span id="prompt-text"></span></div>
+      <div id="timing" class="hidden">
+        <div id="timing-label">CALM AFRAH</div>
+        <div id="timing-track"><div id="timing-zone"></div><div id="timing-marker"></div></div>
+        <div id="timing-hint">Hold E. Let go when the marker is in the gold zone.</div>
+      </div>
+      <div id="subtitles"></div>
+      <div id="debug-error" class="hidden"></div>
+    </div>
+
+    <div id="phone-hud" class="hidden">
+      <div class="phone"><div class="phone-notch"></div><div class="phone-screen"><div class="phone-carrier">NO SERVICE</div><div class="phone-msg">Mariam... present.<br>Afrah... present.</div><div class="phone-batt">LOW BATTERY</div></div></div>
+      <div class="phone"><div class="phone-notch"></div><div class="phone-screen"><div class="phone-carrier">NO SERVICE</div><div class="phone-msg">Mariam... present.<br>Afrah... present.</div><div class="phone-batt">LOW BATTERY</div></div></div>
+    </div>
+
+    <div id="screen-title" class="screen">
+      <div class="title-inner">
+        <div class="title-kicker">AFTER THE BELL · A NIGHT AT ASHFORD HALL</div>
+        <h1>THE SEALED<br><span>SCHOOL</span></h1>
+        <p class="title-sub">Ashford Hall Academy for Girls · sealed since 1998</p>
+        <div class="title-buttons">
+          <button id="btn-new" class="btn primary">NEW GAME</button>
+          <button id="btn-continue" class="btn">CONTINUE</button>
+          <button id="btn-title-settings" class="btn">SETTINGS</button>
+        </div>
+        <p class="title-small">Headphones recommended. No soundtrack. Only the school.</p>
+      </div>
+    </div>
+
+    <div id="screen-warning" class="screen modal hidden">
+      <div class="panel narrow">
+        <div class="panel-kicker">PHOTOSENSITIVITY WARNING</div>
+        <h2>Before you enter</h2>
+        <p>This game contains flashes of light, flicker, and sudden camera-flash effects. A small number of people may experience seizures when exposed to flashing lights. Stop playing at once if you feel unwell.</p>
+        <p>The Scares setting can be set to <strong>REDUCED</strong> in Settings. Reduced mode removes the strobe effect on the stairs scare and replaces it with a fade.</p>
+        <div class="row"><button id="btn-warning-ok" class="btn primary">I UNDERSTAND — BEGIN</button><button id="btn-warning-back" class="btn">BACK</button></div>
+      </div>
+    </div>
+
+    <div id="screen-photo" class="screen modal hidden">
+      <div class="panel photo-panel">
+        <div class="panel-kicker">PHOTO REVIEW · 9:07 PM</div>
+        <div id="photo-frame"><canvas id="group-photo" width="900" height="560"></canvas></div>
+        <p class="photo-caption">The steps behind us were empty. Weren't they?</p>
+        <div class="row center"><button id="btn-photo-close" class="btn primary">PUT THE PHONE AWAY</button></div>
+      </div>
+    </div>
+
+    <div id="screen-choice" class="screen modal hidden">
+      <div class="panel">
+        <div class="panel-kicker">REGISTER CARD · ROOM 3B</div>
+        <h2 id="choice-title">“Name?”</h2>
+        <p id="choice-sub">A girl's voice, from inside the locked room. Choose an answer.</p>
+        <div id="choice-options"></div>
+        <div id="choice-feedback"></div>
+        <button id="btn-choice-back" class="btn small ghost">Step back</button>
+      </div>
+    </div>
+
+    <div id="screen-notebook" class="screen modal hidden">
+      <div class="panel notebook-panel">
+        <div class="panel-kicker" id="notebook-kicker">MARIAM'S NOTEBOOK</div>
+        <h2 id="notebook-title">Notebook</h2>
+        <div class="notebook-grid">
+          <div class="notebook-left">
+            <div class="nb-section-label">OBJECTIVE</div>
+            <div class="nb-objective">FIND THE 5 BELLS. Ring them in register order in the Bell Tower before 6:00 AM — or the school keeps you for the next class.</div>
+            <div class="nb-section-label">DOCUMENTS</div>
+            <div id="nb-doc-list"></div>
+          </div>
+          <div class="notebook-right">
+            <div id="nb-doc-title" class="nb-doc-title">Select a document</div>
+            <div id="nb-doc-body" class="nb-doc-body">Use W / S or the arrow keys to select. Press E to decipher as Mariam (8 seconds). Press J to close.</div>
+            <div id="nb-decipher-wrap" class="hidden"><div class="meter"><div id="nb-decipher-fill"></div></div><div id="nb-decipher-label">Deciphering… 8.0 s</div></div>
+            <div id="nb-status" class="nb-status"></div>
+          </div>
+        </div>
+        <div class="nb-footer">
+          <div id="nb-inventory"></div>
+          <div class="nb-keys">J close · W/S select · E decipher</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="screen-pause" class="screen modal hidden">
+      <div class="panel">
+        <div class="panel-kicker">PAUSED</div>
+        <h2>The Sealed School</h2>
+        <div class="row"><button id="btn-resume" class="btn primary">RESUME</button><button id="btn-pause-settings" class="btn">SETTINGS</button><button id="btn-pause-title" class="btn">TITLE</button></div>
+        <div class="controls-grid">
+          <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</div>
+          <div><kbd>Mouse</kbd> look</div>
+          <div><kbd>Shift</kbd> sprint</div>
+          <div><kbd>C</kbd> crouch</div>
+          <div><kbd>E</kbd> interact / pick up / open / hide</div>
+          <div><kbd>Tab</kbd> swap sister</div>
+          <div><kbd>F</kbd> Mariam: wind torch (hold 2 s) · Afrah: camera</div>
+          <div><kbd>R</kbd> Afrah: directional microphone (Ch.2 onward)</div>
+          <div><kbd>Q</kbd> Mariam: hold to listen (max 6 s)</div>
+          <div><kbd>B</kbd> bandage a cut sister · <kbd>G</kbd> companion Follow / Stay</div>
+          <div><kbd>J</kbd> notebook</div>
+          <div><kbd>Esc</kbd> pause</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="screen-settings" class="screen modal hidden">
+      <div class="panel">
+        <div class="panel-kicker">SETTINGS</div>
+        <h2>Access and comfort</h2>
+        <div class="setting-row"><label for="set-scares">Scares</label><div class="segmented" id="set-scares"><button data-v="FULL">FULL</button><button data-v="REDUCED">REDUCED</button></div></div>
+        <div class="setting-row"><label for="set-grain">Camera grain / VHS</label><div class="segmented" id="set-grain"><button data-v="on">ON</button><button data-v="off">OFF</button></div></div>
+        <div class="setting-row"><label>Subtitles</label><div class="segmented" id="set-subtitles"><button data-v="on">ON</button><button data-v="off">OFF</button></div></div>
+        <div class="setting-row"><label>Subtitle size</label><div class="segmented" id="set-subsize"><button data-v="small">SMALL</button><button data-v="medium">MEDIUM</button><button data-v="large">LARGE</button></div></div>
+        <div class="setting-row"><label>Timing-bar difficulty</label><div class="segmented" id="set-difficulty"><button data-v="relaxed">RELAXED</button><button data-v="standard">STANDARD</button><button data-v="brutal">BRUTAL</button></div></div>
+        <div class="setting-row"><label for="set-volume">Master volume</label><input id="set-volume" type="range" min="0" max="100" value="80"></div>
+        <p id="setting-note" class="setting-note">REDUCED: no screen shake, sting volume capped at 50%, PEEK scares held 0.5 s longer, and a fade replaces the S-05 strobe.</p>
+        <div class="row"><button id="btn-settings-close" class="btn primary">CLOSE</button></div>
+      </div>
+    </div>
+
+    <div id="screen-card" class="screen cutscene hidden">
+      <div class="card-inner">
+        <div id="card-kicker"></div>
+        <div id="card-main"></div>
+        <div id="card-small"></div>
+      </div>
+    </div>
+
+    <div id="screen-end" class="screen hidden">
+      <div class="end-inner">
+        <div class="panel-kicker">ASHFORD HALL ACADEMY · TANNOY</div>
+        <div class="end-tannoy">“Lesson Bell... present.”</div>
+        <h2>THE SEALED SCHOOL</h2>
+        <div id="end-stats"></div>
+        <div class="row center"><button id="btn-end-restart" class="btn primary">RESTART</button><button id="btn-end-title" class="btn">TITLE</button></div>
+      </div>
+    </div>
+
+    <div id="screen-kept" class="screen hidden">
+      <div class="kept-inner">
+        <div class="register-page">
+          <div class="register-head">ASHFORD HALL ACADEMY FOR GIRLS<br><span>REGISTER OF THE SEALED CLASS · 1998</span></div>
+          <div class="register-lines"></div>
+          <div id="kept-name"></div>
+        </div>
+        <h2 id="kept-text">KEPT BACK.</h2>
+        <div class="row center"><button id="btn-kept-load" class="btn primary">LOAD SAVE</button><button id="btn-kept-title" class="btn">TITLE</button></div>
+      </div>
+    </div>
+
+    <div id="screen-loading" class="screen">
+      <div class="loading-inner"><div class="title-kicker">THE SEALED SCHOOL</div><p id="loading-text">Opening the gates…</p></div>
+    </div>
+    <div id="click-to-look" class="hidden">Click to look</div>
+    <div id="toast" class="hidden"></div>
+  </div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

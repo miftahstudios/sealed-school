@@ -1,0 +1,107 @@
+[
+  {
+    "id": "plan-3a",
+    "name": "3A desk plan",
+    "chapter": "chapter1",
+    "location": "classroom-3a-teacher-desk",
+    "shorthand": "▙▚ 3A — ⟟⋔⟒⋏⌇",
+    "body": "ROOM 3A — SEATING PLAN\nFront-left: Amara Ellis.\nFront-right: Priya Shah.\nSecond row: Lena Marsh, Tessa Cole.\nBack rows: Maya Osei, Hana Qureshi, Zoe Trent, Nia Brooks, Cara Vale, Suki Mori, Elle Dane, Romy Pike."
+  },
+  {
+    "id": "class-list-3b",
+    "name": "3B class list",
+    "chapter": "chapter1",
+    "location": "staff-room-desk-plan-drawer",
+    "shorthand": "▙▚ 3B — ⏁⊑⟟⍀⏁⟒⟒⋏ ⋏⏃⋔⟒⌇",
+    "body": "ROOM 3B — CLASS OF '98 — 13 GIRLS\nRuth Calder\nMabel Ainsworth\nIvy Bramwell\nNora Caldwell\nFlorence Dunn\nHattie Ellery\nClara Fenwick\nDora Goodwin\nEnid Hollis\nBeatrice Ives\nConstance Jardine\nEdith Kerr\nWinnifred Lowe"
+  },
+  {
+    "id": "plan-3c",
+    "name": "3C desk plan",
+    "chapter": "chapter1",
+    "location": "classroom-3c-desk",
+    "shorthand": "▙▚ 3C — ⟟⋔⟒⋏⌇",
+    "body": "ROOM 3C — SEATING PLAN\nWindow side, second row: June Okafor.\nOthers in register order: Ada Pryce, Bea Nolan, Cass Fenn, Diya Rao, Effie Shaw, Faye Mercer, Gwen Abara, Hope Lind, Iris Mott, Jo Tan, Kit Avery."
+  },
+  {
+    "id": "fragment-1",
+    "name": "Timetable fragment I",
+    "chapter": "chapter1",
+    "location": "staff-room-desk-plan-drawer",
+    "shorthand": "⏁⟟⋔⟒⏁⏃⏚⌰⟒ — ⟟",
+    "body": "TIMETABLE FRAGMENT I\nScrawled in the margin: \"3B spare key signed out to Room 3C. Returned only at lights out.\""
+  },
+  {
+    "id": "fragment-2",
+    "name": "Timetable fragment II",
+    "chapter": "chapter1",
+    "location": "staff-room-desk-plan-drawer",
+    "shorthand": "⏁⟟⋔⟒⏁⏃⏚⌜⟒ — ⟟⟟",
+    "body": "TIMETABLE FRAGMENT II\nHandwritten rule: \"A girl behind a classroom door will ask: Name? Answer with the name on that room's class list. Never give your own.\""
+  },
+  {
+    "id": "key-label",
+    "name": "Key label",
+    "chapter": "chapter1",
+    "location": "classroom-3c-key-hook",
+    "shorthand": "⊑⍜⍜☍ — 3B? ⌇⌿⏃⍀⟒",
+    "body": "The paper tag on the hook reads, in cramped shorthand:\n\"3B — spare\"."
+  },
+  {
+    "id": "catalogue",
+    "name": "Card catalogue",
+    "chapter": "chapter2",
+    "location": "library-catalogue",
+    "shorthand": "13 cards — never returned — 1998",
+    "body": "ASHFORD HALL LIBRARY — CARDS MARKED NEVER RETURNED — 1998\n13 cards. All dated 1998.\nOnly three of these books are still on the shelves:\n• 370 — Register of Girls, 1990–1998 — Reference shelves, behind the atlas stand.\n• 780 — The Bellfounder's Manual — Music shelves, 3rd stack, eye level.\n• 900 — A History of Ashford Hall — History shelves, by the window, on top of a pile.\nOne further card describes a book that is breathing. Do not take it.",
+    "auto": true
+  },
+  {
+    "id": "marginalia-370",
+    "name": "Marginalia: Register of Girls",
+    "chapter": "chapter2",
+    "location": "book-370",
+    "shorthand": "✎ 370 — ⌰⟟⌇⏁",
+    "body": "MARGINALIA — 370\n\"Still on the shelf. Reference, behind the atlas stand. Return it first: 370.\""
+  },
+  {
+    "id": "marginalia-780",
+    "name": "Marginalia: Bellfounder's Manual",
+    "chapter": "chapter2",
+    "location": "book-780",
+    "shorthand": "✎ 780 — ⌰⟟⌇⏁",
+    "body": "MARGINALIA — 780\n\"Music, third stack, eye level. Return it second: 780.\""
+  },
+  {
+    "id": "marginalia-900",
+    "name": "Marginalia: A History of Ashford Hall",
+    "chapter": "chapter2",
+    "location": "book-900",
+    "shorthand": "✎ 900 — ⌰⟟⌇⏁",
+    "body": "MARGINALIA — 900\n\"History. By the window, on top of the pile. Return it last: 900.\""
+  },
+  {
+    "id": "clock-chart",
+    "name": "Night-routine chart",
+    "chapter": "chapter3",
+    "location": "landing-clock-chart",
+    "shorthand": "⏃ ⟟ ⏁ — ☊⌰⍜☊☍⌇",
+    "body": "MATRON'S NIGHT ROUTINE — WIND IN THIS ORDER\n1. Bathroom clock — 4:30\n2. Landing clock — 4:45\n3. Dormitory clock — 5:00\n4. Matron's Flat door clock — 5:15"
+  },
+  {
+    "id": "seating-plan",
+    "name": "Seating plan",
+    "chapter": "chapter4",
+    "location": "dining-menu-card-stand",
+    "shorthand": "⌰ ⟟ ⋏ ⋏ ⟒ — 15 ⌿⌰⏃☊⟒⌇",
+    "body": "DINNER — 15 PLACES\nHead of table: Vane (15).\nRight of the head: GUEST (14).\nSetting 4: Ruth Calder.\nSetting 9: Mabel Ainsworth.\nAll other settings: as the cards stand.\nFive errors: guest card blank; setting 7 has no chair; cards 4 and 9 swapped; head plate full; setting 13 glass is blood."
+  },
+  {
+    "id": "guest-card",
+    "name": "Guest place card",
+    "chapter": "chapter4",
+    "location": "dining-setting-14",
+    "shorthand": "⌿⌰⏃☊⟒ ☊⏃⍀⎅ — ⏚⌰⏃⋏☍",
+    "body": "The back of the guest's place card, in your mother's handwriting:\n\"MARIAM\"\nPlace it face-up at the guest setting, to the right of the head of the table."
+  }
+]
