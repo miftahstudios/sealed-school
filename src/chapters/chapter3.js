@@ -534,6 +534,9 @@ export class Chapter3 extends ChapterBase {
       const d = Math.hypot(this.px - c.x, this.pz - c.z);
       if (d <= bd) { bd = d; best = id; }
     }
+    // Something to pick up that is closer than the clock comes first.
+    const it = best && this.g.items.nearest(this.px, this.pz);
+    if (it && Math.hypot(this.px - it.position[0], this.pz - it.position[2]) < bd) return null;
     return best;
   }
 
@@ -556,7 +559,7 @@ export class Chapter3 extends ChapterBase {
       if (p.hasLadder && p.bedCheckDone && !p.ladderPlaced) return 'Place the ladder under the Wake Bell';
     }
     const dp = this.doorPromptText(); if (dp) return dp;
-    return this.hidePrompt() || this.phonePrompt() || (() => { const it = g.items.nearest(this.px, this.pz); return it ? g.items.label(it) : null; })();
+    return this.nearbyPrompt();
   }
 
   doorPromptText() {

@@ -170,7 +170,7 @@ export class Chapter5 extends ChapterBase {
     if (this.thirdHands.visible && !(p.valve2 && !p.valve3 && st.controlled === 'afrah' && st.cameraOn)) this.thirdHands.visible = false;
     if (p.valve2 && !p.valve3 && st.controlled === 'afrah' && st.cameraOn) this.thirdHands.visible = true;
     if (p.exitWarnCd > 0) p.exitWarnCd = Math.max(0, p.exitWarnCd - simDt);
-    if (p.truthDone && !p.toFinale && room === 'cellar-stairs' && this.pz <= -14.2) {
+    if (p.truthDone && !p.toFinale && room === 'cellar-stairs' && this.pz >= -14.2) {
       if (!g.hasKey('tower')) {
         if (p.exitWarnCd <= 0) { p.exitWarnCd = 2.5; this.toast('The tower door is locked. Take the Tower Key from the lectern.', 2.8); this.setObj('Take the Tower Key from the lectern, then leave the cellar with the Lab Bell.'); }
       } else {
@@ -196,7 +196,7 @@ export class Chapter5 extends ChapterBase {
         this.scare('L-06', { text: '[The temperature drops. Your breath shows in the dark — and a second breath shows beside yours.]' });
         if (g.audio) g.audio.event('breathLoud');
       }
-      if (!this.fired('L-07') && room === 'cellar-stairs' && this.pz >= -27.0) {
+      if (!this.fired('L-07') && room === 'cellar-stairs' && this.pz <= -27.0) {
         p.shoeShown = true; this.shoe.visible = true;
         this.scare('L-07', { text: '[The coal chute coughs once. A single small shoe slides out onto the cellar floor.]' });
         if (g.audio) { g.audio.event('dent'); g.audio.event('scrape'); }
@@ -403,9 +403,9 @@ export class Chapter5 extends ChapterBase {
       if (room === 'coal-cellar' && this.near(264, -43.0, 2.3) && !this.fired('L-08')) return 'Examine the cellar door from inside';
       if (room === 'coal-cellar' && !p.bellTaken && this.near(270, -63.3, 2.7)) return 'Take the Lab Bell from under the coal';
       if (room === 'coal-cellar' && p.bellTaken && !this.fired('L-11') && this.near(274, -60, 2.5)) return 'Read the register book';
-      return this.hidePrompt() || this._itemLabel();
+      return this._itemLabel() || this.hidePrompt();
     }
-    if (p.valveDone && room === 'prep-room') return this.phonePrompt() || this.doorPromptText() || this._itemLabel() || this.hidePrompt();
+    if (p.valveDone && room === 'prep-room') return this.doorPromptText() || this.nearbyPrompt();
     if (this._nearGas()) {
       if (p.valve1 && !p.valve2) return this.st.controlled === 'mariam' ? 'Hold the GAS valve (Mariam)' : 'Return to Mariam';
     }
@@ -416,7 +416,7 @@ export class Chapter5 extends ChapterBase {
     if (this._nearLever() && p.valve3 && !p.valveDone) return 'Pull the fire-door release together';
     if (room === 'specimens' && !this.fired('L-02') && this.near(196, -52, 2.2)) return 'Examine the empty jar';
     const dp = this.doorPromptText(); if (dp) return dp;
-    return this.hidePrompt() || this.phonePrompt() || this._itemLabel();
+    return this.nearbyPrompt();
   }
   _itemLabel() { const it = this.g.items.nearest(this.px, this.pz); return it ? this.g.items.label(it) : null; }
   doorPromptText() {

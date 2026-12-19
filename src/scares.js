@@ -69,7 +69,7 @@ export class ScaresEngine {
     } else if (result === 'marked') {
       this.game.ui.subtitle('', '[The door is open. Cold fingers reach in.]', { duration: 2.6 });
     }
-    if (this.game.chapters && this.game.currentChapter && this.game.currentChapter.onS15Resolved) {
+    if (this.game.currentChapter && this.game.currentChapter.onS15Resolved) {
       this.game.currentChapter.onS15Resolved(result);
     }
   }
@@ -101,7 +101,9 @@ export class ScaresEngine {
   isSaveBlocked() {
     const g = this.game, st = g.state, v = g.vane;
     if (st.flags.chase) return true;
-    if (st.split) return true;
+    // Afrah is alone in the Library Office, but it is a safe room with the chapter's telephone.
+    const inOffice = st.chapter === 'chapter2' && st.puz.ch2.inOffice && !st.puz.ch2.mariamSolo;
+    if (st.split && !inOffice) return true;
     if (st.s15 && st.s15.phase === 'wait') return true;
     if (v && v.active && v.state !== 'scripted' && v.state !== 'patrol') return true;
     const p = st.puz[g.puzKey()];

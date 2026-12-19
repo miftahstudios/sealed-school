@@ -334,14 +334,16 @@ export class Chapter2 extends ChapterBase {
     const m = g.world.libBookMeshes['book-' + num]; if (m) m.visible = false;
     this.doc('marginalia-' + num);
     if (g.audio) g.audio.event('pickup');
-    this.toast('Carrying: ' + BOOKS[num].title + ' (' + num + '). Return it to the trolley.', 2.8);
-    this.setObj('Return the three books to the trolley in call-number order: 370 → 780 → 900.');
+    // The third book goes through the Returns Cage, not the trolley.
+    this.toast('Carrying: ' + BOOKS[num].title + ' (' + num + '). ' + (p.mariamSolo ? 'Take it to the Returns Cage.' : 'Return it to the trolley.'), 2.8);
+    this.setObj(p.mariamSolo ? 'Take the third book to the Returns Cage on the south wall and open it.' : 'Return the three books to the trolley in call-number order: 370 → 780 → 900.');
     this.refreshTutorial(true);
   }
 
   shelfAtTrolley() {
     const g = this.g, p = this.puz;
     if (!p.carrying) { this.toast('The return trolley. Its shelves are numbered 370, 780, 900.', 2.4); return; }
+    if (p.mariamSolo) { this.toast('The trolley is jammed. Take the third book to the Returns Cage on the south wall.', 2.8); return; }
     const expected = [370, 780, 900][p.shelved.length];
     if (p.carrying !== expected) {
       g.sisters.addPanic(10, { panicRoom: 'library-main' });
@@ -413,7 +415,7 @@ export class Chapter2 extends ChapterBase {
     p.shelved.push(900); p.cageOpen = true;
     g.world.setCageChain(false);
     if (g.audio) g.audio.event('chain');
-    this.toast('The third book is on the trolley. The Returns Cage is unlocked.', 2.8);
+    this.toast('The third book is shelved. The Returns Cage is unlocked.', 2.8);
     this.setObj('Take the Study Bell from the open Returns Cage.');
     this.uncut(); this.refreshTutorial(true);
   }
@@ -500,14 +502,14 @@ export class Chapter2 extends ChapterBase {
         if (!p.found[num]) return 'Listen for the hum (hold Q nearby)';
         return p.carrying ? 'Hands full — shelve the book first' : 'Take the humming book (' + num + ')';
       }
-      if (p.carrying && this.near(84, -26, 2.4)) return 'Shelve the book on the return trolley';
+      if (p.carrying && !p.mariamSolo && this.near(84, -26, 2.4)) return 'Shelve the book on the return trolley';
       if (!p.cageOpen && this.near(91, -28.8, 2.6)) {
         if (p.mariamSolo && p.carrying === 900) return 'Open the Returns Cage';
         if (!p.slotUsed) return 'Use the returns slot';
       }
       if (p.cageOpen && !p.studyTaken && this.near(91, -28.8, 2.7)) return 'Take the Study Bell, Dormitory Key and Tape 3';
     }
-    return this.hidePrompt() || this.phonePrompt() || (() => { const it = g.items.nearest(this.px, this.pz); return it ? g.items.label(it) : null; })();
+    return this.nearbyPrompt();
   }
 
   async interact() {

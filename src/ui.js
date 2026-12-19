@@ -7,7 +7,7 @@ export const REGISTER_NAMES = [
   'Dora Goodwin', 'Enid Hollis', 'Beatrice Ives', 'Constance Jardine', 'Edith Kerr', 'Winnifred Lowe'
 ];
 export const SURVIVOR_NAME = 'Layla Haddad';
-const KEY_LABELS = { brass: 'Brass', '3c': '3C', '3b': '3B', stairwell: 'Stairwell', dormitory: 'Dormitory', dining: 'Dining', science: 'Science', tower: 'Tower' };
+const KEY_LABELS = { brass: 'Brass', key3c: 'Room 3C', spare3b: 'Room 3B', stairwell: 'Stairwell', dormitory: 'Dormitory', dining: 'Dining', science: 'Science', tower: 'Tower' };
 
 function sleep(ms) { return new Promise(res => setTimeout(res, ms)); }
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }

@@ -82,6 +82,7 @@ class Game {
     this.simWaiters = [];
     this.currentChapter = null;
     this.chapterInstances = {};
+    this.chapterProps = {};
   }
 
   async boot() {
@@ -119,6 +120,7 @@ class Game {
     this.world.applyInitialDoors();
     this.world.setPower(true);
     this.world.setActiveZone('base');
+    this.limitLights();
     this.vane.setChapterPatrol('chapter1', { inactive: true });
     this.sisters.meshes.mariam.visible = false; this.sisters.meshes.afrah.visible = false;
     this.state.controlled = 'mariam';
@@ -317,6 +319,15 @@ class Game {
     if (!Cls) { console.error('Unknown chapter', id); return; }
     let ch = this.chapterInstances[id];
     if (!ch || opts.loaded) { ch = new Cls(this); this.chapterInstances[id] = ch; }
+    if (ch._ensureProps && !ch.propsBuilt) {
+      // A new run or a loaded save builds the props again: clear the last set, and keep these inside the zone.
+      const zone = this.world.zoneGroups[ZONES[id]], old = new Set(this.scene.children);
+      for (const o of this.chapterProps[id] || []) zone.remove(o);
+      ch._ensureProps();
+      this.chapterProps[id] = this.scene.children.filter(o => !old.has(o));
+      for (const o of this.chapterProps[id]) zone.add(o);
+    }
+    this.limitLights();
     this.currentChapter = ch;
     this.actions.lockMove = false; this.actions.lockSwap = false;
     this.ui.setPrompt(null); this.ui.setTutorial(null); this.ui.cancelTiming();
@@ -411,10 +422,10 @@ class Game {
     if (this.mode !== 'playing' || this.cine || st.pausedByModal || ui.timing.active) return;
     if (ui.notebookOpen) return;
     if (this.interactBusy) return;
+    if (this.sisters.isControlledHidden()) { this.exitHide(); return; }
     const calmBlocked = this.currentChapter && this.currentChapter.calmBlocked && this.currentChapter.calmBlocked();
     if (!calmBlocked && st.controlled === 'mariam' && this.sisters.canCalmNow()) { this.startCalm(); return; }
     if (calmBlocked && st.controlled === 'mariam' && this.sisters.canCalmNow()) { ui.toast('Not yet. Keep moving — you will need to calm her soon.'); return; }
-    if (this.sisters.isControlledHidden()) { this.exitHide(); return; }
     this.interactBusy = true;
     try {
       if (this.currentChapter && this.currentChapter.interact) {

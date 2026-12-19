@@ -305,7 +305,7 @@ export class Chapter4 extends ChapterBase {
     // Dumbwaiter separation (N-06) when entering the Pantry during the chase
     if (p.chase && !p.n06Done && !p.n06Busy && !p.dumbwaiterDescending && room === 'pantry') { p.n06Busy = true; this.dumbwaiterSplit(); }
     // The Kitchen Office door shuts behind Mariam; she opens the dumbwaiter from below.
-    if (p.chase && p.n06Done && !p.reunion && !p.reunionBusy && room === 'kitchen-office') {
+    if (p.chase && p.n06Done && !p.reunion && !p.reunionBusy && room === 'kitchen-office' && this.pz < -52.6) { // clear of the doorway, or it shuts on her
       const od = w.doors['kitchen-office'];
       if (od && od.open) { w.setDoorOpen('kitchen-office', false); if (g.audio) g.audio.event('door'); }
       p.officeDoorShut = true;
@@ -585,13 +585,13 @@ export class Chapter4 extends ChapterBase {
     const g = this.g, p = this.puz;
     if (g.mode !== 'playing') return null;
     const room = this.room();
-    if (room === 'kitchen-office' && p.reunion) return this.phonePrompt() || this._itemLabel();
+    if (room === 'kitchen-office' && p.reunion) return this.nearbyPrompt() || this.doorPromptText();
     if (p.chase && !p.reunion) {
       // During the chase only pickups, doors and hiding are offered; no table prompts.
       if (p.dumbwaiterDescending) return null;
       if (p.n06Done && this._nearDumbwaiter()) return 'Open the dumbwaiter from below';
-      const dp = this.doorPromptText(); if (dp) return dp;
       const itp = this._itemLabel(); if (itp) return itp;
+      const dp = this.doorPromptText(); if (dp) return dp;
       return this.hidePrompt() || null;
     }
     if (room === 'dining-hall') {
@@ -619,7 +619,7 @@ export class Chapter4 extends ChapterBase {
     if (room === 'scullery' && !p.fixes.chair7 && !p.carryingChair && this.near(-40, -23.2, 2.2)) return 'Take the spare chair';
     if (room === 'kitchens' && !p.ovenTriggered && this.near(-67.6, -49.5, 2.4)) return 'Open the oven room door';
     const dp = this.doorPromptText(); if (dp) return dp;
-    return this.hidePrompt() || this.phonePrompt() || this._itemLabel();
+    return this.nearbyPrompt();
   }
   nearSettingBlock(i) { const s = this._setting(i); return s ? this.near(s.x, s.z, 1.9) : false; }
   _itemLabel() { const it = this.g.items.nearest(this.px, this.pz); return it ? this.g.items.label(it) : null; }

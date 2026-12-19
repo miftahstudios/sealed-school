@@ -241,7 +241,8 @@ export class Chapter1 extends ChapterBase {
     const g = this.g, st = this.st, s = st.sisters;
     const door = g.world.doors['flood_hall'];
     if (!door || st.split) return false;
-    const atDoor = p => !!p && !p.hiddenSpot && !p.cowering && Math.hypot(p.x - door.def.x, p.z - door.def.z) <= 4.2;
+    // The follower keeps up to 3 m behind a player who can use the door from 2.7 m away.
+    const atDoor = p => !!p && !p.hiddenSpot && !p.cowering && Math.hypot(p.x - door.def.x, p.z - door.def.z) <= 6.2;
     const together = Math.hypot(s.mariam.x - s.afrah.x, s.mariam.z - s.afrah.z) <= 3.6;
     return atDoor(s.mariam) && atDoor(s.afrah) && together;
   }
@@ -317,7 +318,9 @@ export class Chapter1 extends ChapterBase {
     // Frozen gate: without the deciphered 3B class list the interaction is blocked, no penalty.
     if (!decoded('class-list-3b')) {
       g.player.writeToState();
-      await this.say('Mariam', '“We need the desk plan first.”', 2400);
+      const have = st.docs.indexOf('class-list-3b') >= 0;
+      this.toast(have ? 'Open the notebook (J), choose the 3B class list and hold E to decipher it.' : 'The 3B class list is in the Staff Room plan drawer.', 4.5);
+      await this.say('Mariam', have ? '“We need to decipher the 3B class list first.”' : '“We need the 3B class list first. The staff room must have one.”', 2400);
       return;
     }
     g.player.writeToState();
@@ -431,7 +434,7 @@ export class Chapter1 extends ChapterBase {
       if (id === 'flood_far') return unlocked ? 'Open door' : 'Locked — far door (restore the power)';
       return unlocked ? 'Open door' : null;
     }
-    return this.hidePrompt() || this.phonePrompt() || (() => { const it = g.items.nearest(this.px, this.pz); return it ? g.items.label(it) : null; })();
+    return this.nearbyPrompt();
   }
 
   async interact() {

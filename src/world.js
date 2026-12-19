@@ -35,6 +35,11 @@ export class World {
     this._tmpV = new THREE.Vector3();
     scene.background = new THREE.Color(0x070b09);
     scene.fog = new THREE.FogExp2(0x0a100d, 0.017);
+    // Every chapter's wing stands in the same space and some overlap (the Ch.4 scullery covers the west end of the
+    // Ch.1 corridors), so each zone keeps its own scenery, walls, doors and rooms. Only the active zone exists.
+    this.root = scene;
+    this.zoneGroups = {};
+    this._buildIn('base');
     this._materials();
     this._buildLights();
     this._buildFloorsAndCeilings();
@@ -49,7 +54,14 @@ export class World {
     this._buildFootprints();
     this._buildExterior();
     this._buildExtraWorld();
+    this.scene = scene;
     this.applyInitialDoors();
+    this.setActiveZone('base');
+  }
+
+  _buildIn(zone) {
+    if (!this.zoneGroups[zone]) { this.zoneGroups[zone] = new THREE.Group(); this.root.add(this.zoneGroups[zone]); }
+    this.buildZone = zone; this.scene = this.zoneGroups[zone];
   }
 
   _materials() {
@@ -85,9 +97,9 @@ export class World {
 
   _buildLights() {
     this.hemi = new THREE.HemisphereLight(0x94a096, 0x111714, 0.42);
-    this.scene.add(this.hemi);
+    this.root.add(this.hemi);
     this.ambient = new THREE.AmbientLight(0x69756c, 0.34);
-    this.scene.add(this.ambient);
+    this.root.add(this.ambient);
     // Cool grey-green interior lamps. Intensities are base values restored by setPower.
     const lampDefs = [
       [0, 2.95, -25, 0xbfc9b9, 24, 17], [0, 2.95, -17, 0xbfc9b9, 20, 16], [0, 2.95, -9, 0xb9c4b4, 20, 16], [0, 2.95, -1, 0xb9c4b4, 20, 16],
@@ -235,7 +247,7 @@ export class World {
     this.colliders.push({
       minX: Math.min(x1, x2) - (alongX ? 0 : pad), maxX: Math.max(x1, x2) + (alongX ? 0 : pad),
       minZ: Math.min(z1, z2) - (alongX ? pad : 0), maxZ: Math.max(z1, z2) + (alongX ? pad : 0),
-      tag: o.tag || 'wall'
+      tag: o.tag || 'wall', zone: this.buildZone
     });
     return mesh;
   }
@@ -245,11 +257,12 @@ export class World {
   }
 
   addCollider(x1, z1, x2, z2, tag) {
-    this.colliders.push({ minX: Math.min(x1, x2), maxX: Math.max(x1, x2), minZ: Math.min(z1, z2), maxZ: Math.max(z1, z2), tag: tag || 'prop' });
+    this.colliders.push({ minX: Math.min(x1, x2), maxX: Math.max(x1, x2), minZ: Math.min(z1, z2), maxZ: Math.max(z1, z2), tag: tag || 'prop', zone: this.buildZone });
   }
 
   _buildDoors() {
     for (const dd of this.map.doors) {
+      this._buildIn(dd.zone || 'base');
       const isX = dd.axis === 'x';
       const w = dd.width;
       const baseY = isX ? 0 : -Math.PI / 2;
@@ -801,6 +814,7 @@ export class World {
       return out;
     };
     for (const r of this.map.extraRooms) {
+      this._buildIn(r.zone);
       const floorKind = ['library-main', 'dining-hall', 'dorm-main', 'bell-chamber', 'library-office', 'matron-flat', 'flour-store'].includes(r.id) ? 'wood' : (['landing2', 'landing3', 'science-hall', 'tower-base', 'tower-stairs', 'cellar-stairs', 'coal-cellar'].includes(r.id) ? 'corr' : 'room');
       addFloor(r.x1, r.x2, r.z1, r.z2, floorKind);
       const g = r.gaps || {};
@@ -815,11 +829,11 @@ export class World {
       if (!this.zoneLights[r.zone]) this.zoneLights[r.zone] = [];
       this.zoneLights[r.zone].push({ light: l, base: ld[1] });
     }
-    this._buildCh2Props();
-    this._buildCh3Props();
-    this._buildCh4Props();
-    this._buildCh5Props();
-    this._buildFinaleProps();
+    this._buildIn('ch2'); this._buildCh2Props();
+    this._buildIn('ch3'); this._buildCh3Props();
+    this._buildIn('ch4'); this._buildCh4Props();
+    this._buildIn('ch5'); this._buildCh5Props();
+    this._buildIn('finale'); this._buildFinaleProps();
   }
 
   _box(parent, w, h, d, mat, x, y, z) {
@@ -1156,6 +1170,8 @@ export class World {
     this._box(this.scene, 0.5, 0.7, 0.08, M.metal, 219.5, 1.45, 7.9);
     // cellar stairs: rails
     for (const sx of [262.25, 267.75]) this._box(this.scene, 0.12, 1.0, 30, M.woodDark, sx, 1.7, -27);
+    // the fire door, shut behind them at the top of the stairs
+    this._box(this.scene, 2.3, 2.4, 0.08, M.woodDark, 264, 1.2, -12.16); this._box(this.scene, 0.5, 0.06, 0.08, M.brass, 264.6, 1.05, -12.24);
     // coal cellar: coal pile, lab bell, lectern/register, chute
     const coalGroup = new THREE.Group();
     for (let i = 0; i < 12; i++) {
@@ -1223,6 +1239,7 @@ export class World {
     const rs = this.rooms;
     for (let i = 0; i < rs.length; i++) {
       const r = rs[i];
+      if ((r.zone || 'base') !== this.activeZone) continue;
       if (x >= r.x1 && x <= r.x2 && z >= r.z1 && z <= r.z2) {
         // entrance steps overlap hall south wall line; order has steps first
         return r.id;
@@ -1239,7 +1256,7 @@ export class World {
   doorBlockAt(x, z, r) {
     for (const id in this.doors) {
       const d = this.doors[id];
-      if (d.amount < 0.5) {
+      if (d.amount < 0.5 && this.inZone(d)) {
         const c = d.collider;
         if (x + r > c.minX && x - r < c.maxX && z + r > c.minZ && z - r < c.maxZ) return d;
       }
@@ -1247,13 +1264,17 @@ export class World {
     return null;
   }
 
+  inZone(door) { return (door.def.zone || 'base') === this.activeZone; }
+
   isBlocked(x, z, r, crouch) {
     const cl = this.colliders;
     for (let i = 0; i < cl.length; i++) {
       const c = cl[i];
+      if (c.zone !== this.activeZone) continue;
       if (x + r > c.minX && x - r < c.maxX && z + r > c.minZ && z - r < c.maxZ) return true;
     }
     if (this.doorBlockAt(x, z, r || 0.27)) return true;
+    if (this.activeZone !== 'base') return false;
     // gate between Hall and West Corridor
     if (!this.gateOpen) {
       const g = this.map.gate;
@@ -1345,6 +1366,7 @@ export class World {
   }
   setActiveZone(zone) {
     this.activeZone = zone || 'base';
+    for (const z in this.zoneGroups) this.zoneGroups[z].visible = z === this.activeZone;
     this.restorePower();
   }
   restorePower() {

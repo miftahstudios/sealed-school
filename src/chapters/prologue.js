@@ -132,7 +132,7 @@ export class Prologue extends ChapterBase {
     // Prologue world beats (only after tutorial photo)
     if (p.step >= 8) {
       if (!this.fired('S-02') && g.player.z <= 4.6 && Math.abs(g.player.x) <= 4.2) this.triggerS02();
-      if (this.fired('S-02') && !this.fired('S-04') && Math.hypot(g.player.x, g.player.z + 2) <= 1.9) this.triggerS04();
+      if (this.fired('S-02') && !this.fired('S-04') && (Math.hypot(g.player.x, g.player.z + 2) <= 1.9 || g.player.z <= -6)) this.triggerS04();
       if (this.fired('S-04') && !p.s05 && g.player.z <= -25.6 && Math.abs(g.player.x) <= 3.8) this.triggerS05();
     }
   }
@@ -153,6 +153,9 @@ export class Prologue extends ChapterBase {
   triggerS02() {
     const g = this.g, ui = g.ui, p = this.puz;
     p.step = 9;
+    // Whoever is still on the steps slips in before the doors shut.
+    const sis = this.st.sisters, other = this.st.controlled === 'mariam' ? sis.afrah : sis.mariam;
+    if (other.z > 4.4) { other.x = g.player.x + (g.player.x > 0 ? -0.9 : 0.9); other.z = Math.min(4.2, g.player.z); }
     g.world.setDoorOpen('front', false);
     g.world.showChains(true);
     this.scare('S-02', { text: '[The front doors slam shut behind you. A chain snaps taut across the handles. Something clatters on the tiles — Tape 1.]' });
@@ -185,6 +188,7 @@ export class Prologue extends ChapterBase {
       const cur = st.sisters[st.controlled];
       st.sisters.afrah.x = cur.x; st.sisters.afrah.z = cur.z;
       st.controlled = 'afrah';
+      g.sisters.separate();
       g.player.syncFromState();
     }
     st.cameraOn = true;

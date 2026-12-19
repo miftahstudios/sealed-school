@@ -276,14 +276,22 @@ export class Vane {
   }
 
   resetFar() {
-    // Standard catch reset: far end of the loop (West Corridor), never shown teleporting.
-    this.x = this.route[0].x; this.z = this.route[0].z;
-    this.routeIndex = 1;
+    // Catch reset: the point on her route furthest from both sisters, never shown teleporting. A fixed point can be
+    // where the sisters are standing, and she would touch them again at once.
+    const sis = this.game.state.sisters, R = this.route;
+    let far = 0, bd = -1;
+    for (let i = 0; i < R.length; i++) {
+      const d = Math.min(Math.hypot(R[i].x - sis.mariam.x, R[i].z - sis.mariam.z), Math.hypot(R[i].x - sis.afrah.x, R[i].z - sis.afrah.z));
+      if (d > bd) { bd = d; far = i; }
+    }
+    this.x = R[far].x; this.z = R[far].z;
+    this.routeIndex = (far + 1) % R.length;
+    this.touchCd = 2.5;
     this.state = 'patrol';
     this.path.length = 0; this.pathIdx = 0;
     this.pendingHideSpot = null; this.pendingWhimper = false;
     this.lookRoom = null;
-    this.targetX = this.route[1].x; this.targetZ = this.route[1].z;
+    this.targetX = R[this.routeIndex].x; this.targetZ = R[this.routeIndex].z;
     this.sightCd = 1.0;
     this.waitAnnounced = false;
   }
@@ -419,6 +427,7 @@ export class Vane {
 
   _checkSight(dt) {
     this.sightCd -= dt;
+    if (this.touchCd > 0) this.touchCd -= dt;
     if (this.state === 'to3b' || this.state === 'wait3b' || this.state === 'scripted') return;
     const st = this.game.state;
     let chosen = null, best = 1e9;
@@ -432,7 +441,7 @@ export class Vane {
     }
     if (!chosen) return;
     const s = st.sisters[chosen];
-    if (best < 0.9) { this._touchSister(chosen); return; }
+    if (best < 0.9) { if (!(this.touchCd > 0)) this._touchSister(chosen); return; }
     const room = this.game.world.roomAt(s.x, s.z);
     const node = this._targetNode(room, s.x, s.z, null);
     if (this.sightCd <= 0) {

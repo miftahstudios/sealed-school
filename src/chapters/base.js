@@ -73,7 +73,7 @@ export class ChapterBase {
     const w = this.g.world; let best = null, bd = 1e9;
     for (const id in w.doors) {
       const d = w.doors[id];
-      if (d.open) continue;
+      if (d.open || !w.inZone(d)) continue;
       const dist = Math.hypot(this.px - d.def.x, this.pz - d.def.z);
       const lim = maxR + (d.def.width || 2) * 0.35;
       if (dist <= lim && dist < bd) { bd = dist; best = d; }
@@ -98,7 +98,12 @@ export class ChapterBase {
   }
   itemAllowed() { return true; }
   statusLines() { return []; }
-  getPrompt() { return this.hidePrompt() || this.phonePrompt() || this.doorPrompt(); }
+  // What E does here, in the order interact() tries it: pick up, telephone, hide.
+  nearbyPrompt() {
+    const it = this.g.items.nearest(this.px, this.pz);
+    return (it && this.g.items.label(it)) || this.phonePrompt() || this.hidePrompt();
+  }
+  getPrompt() { return this.nearbyPrompt() || this.doorPrompt(); }
   // Finale chapter sets visually during cutscenes; default keeps Vane candle sync when scripted.
   updateVisual(dt) {
     if (this.g.vane && this.g.vane.mesh && this.g.vane.mesh.visible) this.g.vane._syncMesh(dt);

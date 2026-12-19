@@ -226,7 +226,9 @@ export class Player {
     const other = st.controlled === 'mariam' ? 'afrah' : 'mariam';
     const o = st.sisters[other];
     if (!o || o.hidden || st.split) return false;
-    // only block if really close, avoid clipping through companion
-    return Math.hypot(x - o.x, z - o.z) < 0.42;
+    // Only block if really close and getting closer: a step away must always work, or two sisters left on the
+    // same spot (a shared hiding place, a cutscene) could never move again.
+    const d = Math.hypot(x - o.x, z - o.z);
+    return d < 0.42 && d < Math.hypot(this.x - o.x, this.z - o.z);
   }
 }

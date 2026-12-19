@@ -272,10 +272,21 @@ export class Sisters {
         if (!g.world.isBlocked(ex, ez, 0.28)) { s.x = ex; s.z = ez; }
       }
     }
+    this.separate();
     g.player.clearHiddenView();
     g.player.syncFromState();
     this.hidingActive = false;
     g.ui.updateHUD();
+  }
+
+  // Two sisters on one spot: put the companion beside the player.
+  separate() {
+    const g = this.game, st = g.state, c = st.sisters[st.controlled];
+    const o = st.sisters[st.controlled === 'mariam' ? 'afrah' : 'mariam'];
+    if (st.split || Math.hypot(c.x - o.x, c.z - o.z) >= 0.5) return;
+    for (const [dx, dz] of [[0.8, 0], [-0.8, 0], [0, 0.8], [0, -0.8]]) {
+      if (!g.world.isBlocked(c.x + dx, c.z + dz, 0.28)) { o.x = c.x + dx; o.z = c.z + dz; return; }
+    }
   }
 
   // ---------- companion / visuals ----------
@@ -343,22 +354,84 @@ export class Sisters {
     const compS = st.sisters[other];
     const controllable = g.mode === 'playing' && !g.cine && st.freeplay && !st.split && !compS.cowering && !compS.hiddenSpot && !this.isHidden(ctrl) && st.follow === 'follow';
     if (controllable) {
-      const dx = g.player.x - compS.x, dz = g.player.z - compS.z;
-      const d = Math.hypot(dx, dz);
-      if (d > 3.0) {
-        const sp = d > 6 ? 4.6 : 3.55;
-        const step = Math.min(d - 2.4, sp * dt);
-        if (step > 0) {
-          const vx = (dx / d) * step, vz = (dz / d) * step;
-          const nx = compS.x + vx, nz = compS.z + vz;
-          if (!g.world.isBlocked(nx, compS.z, 0.27)) compS.x = nx;
-          if (!g.world.isBlocked(compS.x, nz, 0.27)) compS.z = nz;
-          compS.yaw = Math.atan2(-dx, -dz);
-          compS.walkT = (compS.walkT || 0) + dt;
+      this._followPlayer(compS, ctrl, dt);
+    } else this.crumbs = null;
+    this._syncMeshes(dt);
+  }
+
+  // The companion walks straight to the player when nothing is in the way. Otherwise she follows the player's own
+  // trail through doors and round corners, or searches for a way if there is no trail (after a swap or a long stay).
+  _followPlayer(s, ctrl, dt) {
+    const g = this.game, px = g.player.x, pz = g.player.z;
+    let c = this.crumbs;
+    const last = c && c.length ? c[c.length - 1] : null;
+    if (!c || this.crumbFor !== ctrl || (last && Math.hypot(px - last.x, pz - last.z) > 3)) {
+      c = this.crumbs = [{ x: px, z: pz }]; this.crumbFor = ctrl; this.clearT = 0; this.searchT = 0; this.direct = false;
+    } else if (!last || Math.hypot(px - last.x, pz - last.z) > 0.5) c.push({ x: px, z: pz });
+    const d = Math.hypot(px - s.x, pz - s.z);
+    this.searchT = Math.max(0, this.searchT - dt);
+    this.clearT -= dt;
+    if (this.clearT <= 0) {
+      this.clearT = 0.2;
+      this.direct = d < 14 && this._clearWalk(s.x, s.z, px, pz);
+      if (this.direct) c.length = 0;
+      else {
+        // Skip ahead to the furthest of the next few points that she can walk to.
+        let k = -1;
+        for (let i = Math.min(c.length, 8) - 1; i >= 0; i--) if (this._clearWalk(s.x, s.z, c[i].x, c[i].z)) { k = i; break; }
+        if (k > 0) c.splice(0, k);
+        else if (k < 0 && d > 3 && this.searchT <= 0) {
+          this.searchT = 2.5;
+          const path = this._searchWalk(s.x, s.z, px, pz);
+          if (path) c = this.crumbs = path;
         }
       }
     }
-    this._syncMeshes(dt);
+    if (d < 0.75 && d > 0.001 && g.player.moving) {
+      // Give way to a player who walks into her, so she cannot plug a doorway.
+      const k = 3.2 * dt / d, ax = s.x + (s.x - px) * k, az = s.z + (s.z - pz) * k;
+      if (!g.world.isBlocked(ax, s.z, 0.27)) s.x = ax;
+      if (!g.world.isBlocked(s.x, az, 0.27)) s.z = az;
+    }
+    if (d <= 3.0) return;
+    const t = this.direct || !c.length ? { x: px, z: pz } : c[0];
+    const dx = t.x - s.x, dz = t.z - s.z, td = Math.hypot(dx, dz);
+    if (t === c[0] && td < 0.25) { c.shift(); return; }
+    const step = Math.min(this.direct ? d - 2.4 : td, (d > 6 ? 4.6 : 3.55) * dt);
+    if (step <= 0 || td < 0.001) return;
+    const nx = s.x + (dx / td) * step, nz = s.z + (dz / td) * step;
+    if (!g.world.isBlocked(nx, s.z, 0.27)) s.x = nx;
+    if (!g.world.isBlocked(s.x, nz, 0.27)) s.z = nz;
+    s.yaw = Math.atan2(-dx, -dz);
+    s.walkT = (s.walkT || 0) + dt;
+  }
+
+  _clearWalk(x0, z0, x1, z1) {
+    const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, z1 - z0) / 0.2));
+    for (let i = 1; i <= n; i++) if (this.game.world.isBlocked(x0 + (x1 - x0) * i / n, z0 + (z1 - z0) * i / n, 0.27)) return false;
+    return true;
+  }
+
+  // Breadth-first search on a coarse grid around the two sisters. Returns the points to walk, or null.
+  _searchWalk(x0, z0, x1, z1) {
+    const C = 0.4, w = this.game.world, seen = new Map(), q = [[0, 0]];
+    const key = (i, j) => i * 4096 + j;
+    seen.set(0, null);
+    for (let h = 0; h < q.length && h < 7000; h++) {
+      const [i, j] = q[h], x = x0 + i * C, z = z0 + j * C;
+      if (Math.hypot(x - x1, z - z1) < 0.8) {
+        const out = [{ x: x1, z: z1 }];
+        for (let n = q[h]; n; n = seen.get(key(n[0], n[1]))) out.unshift({ x: x0 + n[0] * C, z: z0 + n[1] * C });
+        return out;
+      }
+      for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const k = key(i + a, j + b);
+        if (seen.has(k)) continue;
+        if (w.isBlocked(x + a * C, z + b * C, 0.27)) continue;
+        seen.set(k, q[h]); q.push([i + a, j + b]);
+      }
+    }
+    return null;
   }
 
   _syncMeshes(dt) {
