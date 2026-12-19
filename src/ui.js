@@ -1,5 +1,7 @@
 // UI — HUD, notebook + 8 s decipher, subtitles, photos, choices, timing bars, cards, pause/settings, endings.
 // The Class of '98: exactly 13 girls (3B class list, data/documents.json incl. 13th = Winnifred Lowe).
+import { touchText, touchStatus } from './touch.js';
+
 export const REGISTER_NAMES = [
   'Ruth Calder', 'Mabel Ainsworth', 'Ivy Bramwell', 'Nora Caldwell', 'Florence Dunn', 'Hattie Ellery', 'Clara Fenwick',
   'Dora Goodwin', 'Enid Hollis', 'Beatrice Ives', 'Constance Jardine', 'Edith Kerr', 'Winnifred Lowe'
@@ -20,6 +22,17 @@ export class UI {
     this.timing = { active: false, phase: 0, dir: 1, holding: false, opts: null };
     this.handlers = {};
     this._cache();
+  }
+
+  get touchOn() { return !!(this.game.touch && this.game.touch.active); }
+  tt(s) { return this.touchOn ? touchText(s) : s; }
+  // Re-words what is on screen when switching between keyboard and touch.
+  refreshText() {
+    this.updateHUD();
+    if (this._tut) this.setTutorial(this._tut[0], this._tut[1]);
+    this.el.tutorial.style.top = '';
+    if (this.game.touch) this.game.touch._tutTop = null;
+    if (this.notebookOpen) this._renderNotebook();
   }
 
   _cache() {
@@ -53,7 +66,7 @@ export class UI {
     on('btn-end-restart', () => this.handlers.newGame && this.handlers.newGame());
     on('btn-end-title', () => this.handlers.toTitle && this.handlers.toTitle());
     // settings segmented buttons
-    for (const [gid, key] of [['set-scares', 'scares'], ['set-grain', 'grain'], ['set-subtitles', 'subtitles'], ['set-subsize', 'subsize'], ['set-difficulty', 'difficulty']]) {
+    for (const [gid, key] of [['set-scares', 'scares'], ['set-grain', 'grain'], ['set-subtitles', 'subtitles'], ['set-subsize', 'subsize'], ['set-difficulty', 'difficulty'], ['set-graphics', 'graphics']]) {
       const wrap = this.$(gid);
       if (!wrap) continue;
       wrap.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
@@ -66,7 +79,7 @@ export class UI {
 
   updateSettingsUI(s) {
     const mark = (gid, val) => { const w = this.$(gid); if (!w) return; w.querySelectorAll('button').forEach(b => b.classList.toggle('active', String(b.dataset.v) === String(val))); };
-    mark('set-scares', s.scares); mark('set-grain', s.grain ? 'on' : 'off'); mark('set-subtitles', s.subtitles ? 'on' : 'off'); mark('set-subsize', s.subsize); mark('set-difficulty', s.difficulty);
+    mark('set-scares', s.scares); mark('set-grain', s.grain ? 'on' : 'off'); mark('set-subtitles', s.subtitles ? 'on' : 'off'); mark('set-subsize', s.subsize); mark('set-difficulty', s.difficulty); mark('set-graphics', this.game.lite ? 'LITE' : 'FULL');
     const vol = this.$('set-volume'); if (vol) vol.value = s.volume;
     const note = this.$('setting-note');
     if (note) note.textContent = 'REDUCED: no screen shake, sting volume capped at 50%, PEEK scares held 0.5 s longer, and a fade replaces the S-05 strobe. Timing difficulty: ' + String(s.difficulty || 'standard').toUpperCase() + '.';
@@ -102,8 +115,8 @@ export class UI {
   updateHUD() {
     const g = this.game, st = g.state;
     const ch = this.$('hud-chapter'); if (ch) ch.textContent = st.chapterLabel || 'THE SEALED SCHOOL';
-    const obj = document.querySelector('.hud-objective-text'); if (obj && st.objective) obj.textContent = st.objective;
-    const nbObj = document.querySelector('.nb-objective'); if (nbObj && st.objective) nbObj.textContent = st.objective;
+    const obj = document.querySelector('.hud-objective-text'); if (obj && st.objective) obj.textContent = this.tt(st.objective);
+    const nbObj = document.querySelector('.nb-objective'); if (nbObj && st.objective) nbObj.textContent = this.tt(st.objective);
     const wt = this.$('watch-time'); if (wt) wt.textContent = this.fmtClock(st.timeMin);
     const ht = this.$('hud-tapes'); if (ht) ht.textContent = 'TAPES ' + st.inventory.tapes.length + ' / 13';
     const hb = this.$('hud-bells'); if (hb) hb.textContent = 'BELLS ' + st.inventory.bells.length + ' / 5';
@@ -148,6 +161,7 @@ export class UI {
 
   setStatusLines(lines) {
     if (!this.el.status) return;
+    if (lines && this.touchOn) lines = lines.map(touchStatus).filter(Boolean);
     if (!lines || !lines.length) { this.el.status.innerHTML = ''; return; }
     this.el.status.innerHTML = lines.map(l => '<span class="status-chip">' + esc(l) + '</span>').join('');
   }
@@ -155,15 +169,16 @@ export class UI {
   setPrompt(text, key) {
     if (!text) { this.el.prompt.classList.add('hidden'); return; }
     this.el.prompt.classList.remove('hidden');
-    const pk = this.el.prompt.querySelector('.prompt-key'); if (pk) pk.textContent = key || 'E';
-    const pt = this.$('prompt-text'); if (pt) pt.textContent = text;
+    const pk = this.el.prompt.querySelector('.prompt-key'); if (pk) pk.textContent = this.touchOn ? (key === 'Tab' ? 'SWAP' : 'USE') : key || 'E';
+    const pt = this.$('prompt-text'); if (pt) pt.textContent = this.tt(text);
   }
 
   setTutorial(title, html) {
+    this._tut = [title, html];
     if (!title && !html) { this.el.tutorial.classList.add('hidden'); return; }
     this.el.tutorial.classList.remove('hidden');
     const t = this.$('tutorial-title'); if (t) t.textContent = title || '';
-    const b = this.$('tutorial-body'); if (b) b.innerHTML = html || '';
+    const b = this.$('tutorial-body'); if (b) b.innerHTML = this.tt(html) || '';
   }
 
   subtitle(speaker, text, opts = {}) {
@@ -182,7 +197,7 @@ export class UI {
   }
 
   toast(text, dur = 3.0) {
-    this.el.toast.textContent = text;
+    this.el.toast.textContent = this.tt(text);
     this.el.toast.classList.remove('hidden');
     this.toastT = dur;
   }
@@ -209,7 +224,7 @@ export class UI {
   startTiming(opts) {
     const o = Object.assign({ label: '', hint: 'Hold E. Let go when the marker is in the gold zone.', zoneStart: 0.42, zoneWidth: 0.16, speed: 0.9, autoHold: true }, opts);
     this.timing = { active: true, phase: 0, dir: 1, holding: !!o.autoHold, opts: o };
-    this.tl.textContent = o.label; this.th.textContent = o.hint;
+    this.tl.textContent = o.label; this.th.textContent = this.tt(o.hint);
     this.tz.style.left = (o.zoneStart * 100) + '%';
     this.tz.style.width = (o.zoneWidth * 100) + '%';
     this.tm.style.left = '0%';
@@ -379,7 +394,7 @@ export class UI {
     const id = docs[this.selectedDoc]; const d = id ? g.docsData[id] : null;
     if (!d) {
       if (title) title.textContent = 'Select a document';
-      if (body) body.textContent = 'Documents found during the investigation appear here. Hold E for 8 seconds as Mariam to decipher a shorthand or damaged page.';
+      if (body) body.textContent = this.tt('Documents found during the investigation appear here. Hold E for 8 seconds as Mariam to decipher a shorthand or damaged page.');
       if (wrap) wrap.classList.add('hidden'); if (status) status.textContent = '';
       return;
     }
@@ -389,12 +404,12 @@ export class UI {
     let text;
     if (needs) text = (d.shorthand || '') + '\n\n[Shorthand. ' + (st.controlled === 'mariam' ? 'Hold E to decipher (8 seconds).' : 'Mariam must read this. Swap to Mariam (Tab).') + ']';
     else text = (d.body || '') + (decoded ? '\n\n[Deciphered by Mariam.]' : '');
-    if (body) body.innerHTML = this._escapeDoc(text);
+    if (body) body.innerHTML = this._escapeDoc(needs ? this.tt(text) : text);
     if (wrap) wrap.classList.toggle('hidden', !needs);
     if (needs) {
       const p = Math.min(8, this.decipher);
       if (fill) fill.style.width = (p / 8 * 100) + '%';
-      if (lab) lab.textContent = this.decipherActive ? ('Deciphering… ' + Math.max(0, 8 - p).toFixed(1) + ' s') : ('Hold E to decipher · ' + (8 - p).toFixed(1) + ' s remaining');
+      if (lab) lab.textContent = this.decipherActive ? ('Deciphering… ' + Math.max(0, 8 - p).toFixed(1) + ' s') : this.tt('Hold E to decipher · ' + (8 - p).toFixed(1) + ' s remaining');
     }
     if (status) status.textContent = decoded ? 'Transcription saved to the notebook.' : (needs && st.controlled !== 'mariam' ? 'Only Mariam can decipher this.' : '');
   }
@@ -415,7 +430,7 @@ export class UI {
   pauseDecipher() {
     if (!this.decipherActive) return;
     this.decipherActive = false;
-    const lab = this.$('nb-decipher-label'); if (lab) lab.textContent = 'Paused · hold E to continue (' + Math.max(0, 8 - this.decipher).toFixed(1) + ' s remaining)';
+    const lab = this.$('nb-decipher-label'); if (lab) lab.textContent = this.tt('Paused · hold E to continue (' + Math.max(0, 8 - this.decipher).toFixed(1) + ' s remaining)');
   }
 
   // ---------- cards / cutscene text ----------

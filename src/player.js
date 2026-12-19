@@ -152,6 +152,7 @@ export class Player {
     if (keys.KeyS) f -= 1;
     if (keys.KeyD) r += 1;
     if (keys.KeyA) r -= 1;
+    if (game.input.move) { f += game.input.move.f; r += game.input.move.r; }
     this.crouching = !!keys.KeyC;
     const carrying = !!(st.carry && (st.carry.chair || st.carry.ladder || st.carry.crate));
     const wantsSprint = (!!keys.ShiftLeft || !!keys.ShiftRight) && !carrying;

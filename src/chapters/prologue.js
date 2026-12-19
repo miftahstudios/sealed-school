@@ -47,6 +47,8 @@ export class Prologue extends ChapterBase {
 
   calmBlocked() { return !this.fired('S-05'); }
   itemChapter() { return false; }
+  // update() does not run while the notebook is open, so the tutorial is told directly.
+  onNotebookOpen() { this.puz.nbOpened = true; }
 
   showTutorialForStep() {
     const p = this.puz, ui = this.g.ui;
@@ -84,8 +86,7 @@ export class Prologue extends ChapterBase {
     if (step === 0) {
       if (Math.hypot(g.player.x - p.startX, g.player.z - p.startZ) > 1.6) { p.step = 1; st.flags.notebook = true; this.showTutorialForStep(); ui.toast('Notebook ready — press J.', 2.2); }
     } else if (step === 1) {
-      if (ui.notebookOpen) p.nbOpened = true;
-      else if (p.nbOpened) { p.step = 2; st.flags.torch = true; this.showTutorialForStep(); }
+      if (p.nbOpened) { p.step = 2; st.flags.torch = true; this.showTutorialForStep(); }
     } else if (step === 2) {
       if (st.torchOn) { p.step = 3; this.showTutorialForStep(); }
     } else if (step === 3) {

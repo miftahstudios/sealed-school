@@ -9,6 +9,7 @@ import { SaveSys } from './save.js';
 import { ScaresEngine } from './scares.js';
 import { Items } from './items.js';
 import { UI } from './ui.js';
+import { TouchControls } from './touch.js';
 import { Prologue } from './chapters/prologue.js';
 import { Chapter1 } from './chapters/chapter1.js';
 import { Chapter2 } from './chapters/chapter2.js';
@@ -23,6 +24,7 @@ const CHAPTER_LABELS = {
   prologue: 'PROLOGUE — BREAK-IN', chapter1: 'CHAPTER 1 — THE FLOODED HALL', chapter2: 'CHAPTER 2 — THE LIBRARY THAT LISTENS',
   chapter3: 'CHAPTER 3 — LIGHTS OUT', chapter4: 'CHAPTER 4 — THE DINNER BELL', chapter5: 'CHAPTER 5 — THE CELLAR', finale: 'FINALE — THE BELL TOWER'
 };
+const LITE_LIGHTS = 6; // lamps lit at once in LITE graphics, besides the torch and camera light
 const DEFAULT_OBJECTIVE = 'FIND THE 5 BELLS. Ring them in register order in the Bell Tower before 6:00 AM — or the school keeps you for the next class.';
 
 function freshSister(x, z, yaw) {
@@ -70,7 +72,7 @@ class Game {
     this.paused = false;
     this.cine = null;
     this.actions = { lockMove: false, lockSwap: false };
-    this.input = { keys: {} };
+    this.input = { keys: {}, move: null }; // move: { f, r } from the touch stick
     this.vent = { active: false };
     this.time = 0; this.simTime = 0;
     this.blackout = null; this.shakeT = 0; this.shakeAmp = 0;
@@ -101,6 +103,7 @@ class Game {
     this.items = new Items(this, this.scene, this.itemsData);
     this.scares = new ScaresEngine(this, this.scaresData);
     this.player = new Player(this, this.camera);
+    this.touch = new TouchControls(this);
     this._bindEvents();
     this.applySettings(false);
     this.syncTitleScene();
@@ -168,12 +171,19 @@ class Game {
 
   // ---------- pointer / settings / pause ----------
   requestPointer() {
+    if (this.touch.active) return;
     if (this.mode !== 'playing' || this.paused || this.state.pausedByModal) return;
     try { const r = this.renderer.domElement.requestPointerLock(); if (r && r.catch) r.catch(() => {}); } catch (e) {}
   }
   releasePointer() { try { if (document.pointerLockElement) document.exitPointerLock(); } catch (e) {} }
   applySettings(persist) {
     const s = this.state.settings;
+    // The ON / OFF buttons send strings.
+    for (const k of ['grain', 'subtitles']) if (typeof s[k] === 'string') s[k] = s[k] !== 'off';
+    // No choice made yet: phones and tablets start in LITE.
+    this.lite = s.graphics ? s.graphics === 'LITE' : this.touch.primary;
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.lite ? 1.25 : 1.5));
+    this.limitLights();
     if (this.audio) { this.audio.setVolume((s.volume / 100) * 0.85); this.audio.setReduced(s.scares === 'REDUCED'); }
     if (persist) this.save.savePrefs(s);
     if (this.ui) this.ui.updateSettingsUI(s);
@@ -189,7 +199,7 @@ class Game {
     this.paused = on;
     this.state.pausedByModal = on;
     this.ui.showPause(on);
-    if (on) this.releasePointer(); else { this.ui.hideSettings(); this.requestPointer(); }
+    if (on) this.releasePointer(); else { this.ui.showScreen('settings', false); this.requestPointer(); }
   }
   toTitle() {
     this.paused = false; this.cine = null; this.actions.lockMove = false; this.actions.lockSwap = false;
@@ -216,6 +226,7 @@ class Game {
     this.ui.showScreen('settings', false); this.ui.showScreen('warning', true);
   }
   onStartPrologue() {
+    this.touch.goFullscreen();
     this.audio.init(); this.audio.resume();
     this.ui.showScreen('warning', false);
     this.startFresh();
@@ -257,6 +268,7 @@ class Game {
   onContinue() {
     const snap = this.save.load();
     if (!snap) { this.ui.toast('No save found.'); return; }
+    this.touch.goFullscreen();
     this.audio.init(); this.audio.resume();
     this.ui.showScreen('title', false); this.ui.showScreen('kept', false); this.ui.showScreen('end', false); this.ui.showScreen('loading', false);
     this.ui.showScreen('hud', true);
@@ -300,6 +312,7 @@ class Game {
     this.state.chapter = id;
     this.state.chapterLabel = CHAPTER_LABELS[id] || '';
     this.world.setActiveZone(ZONES[id] || 'base');
+    document.getElementById('phone-hud').classList.add('hidden'); // the prologue's timer stops with it
     const Cls = CHAPTERS[id];
     if (!Cls) { console.error('Unknown chapter', id); return; }
     let ch = this.chapterInstances[id];
@@ -326,6 +339,7 @@ class Game {
       if (code === 'KeyJ' || code === 'Escape') { ui.pauseDecipher(); ui.closeNotebook(); this.requestPointer(); return; }
       if (code === 'KeyW' || code === 'ArrowUp') { ui.notebookMove(-1); return; }
       if (code === 'KeyS' || code === 'ArrowDown') { ui.notebookMove(1); return; }
+      if (code === 'KeyE') this.input.keys.KeyE = true; // held: the loop deciphers
       return;
     }
     if (ui.timing.active) {
@@ -345,7 +359,7 @@ class Game {
       else ui.toast('No bandage needed.', 1.6);
       return;
     }
-    if (code === 'KeyJ') { if (st.flags.notebook) ui.openNotebook(); else ui.toast('The notebook is not yours until you find it.'); return; }
+    if (code === 'KeyJ') { if (st.flags.notebook) { ui.openNotebook(); if (this.currentChapter && this.currentChapter.onNotebookOpen) this.currentChapter.onNotebookOpen(); } else ui.toast('The notebook is not yours until you find it.'); return; }
     if (code === 'KeyG') { if (st.split) return; st.follow = st.follow === 'follow' ? 'stay' : 'follow'; ui.toast('Afrah will ' + (st.follow === 'follow' ? 'follow you.' : 'stay here.')); ui.updateHUD(); return; }
     if (code === 'KeyF') {
       if (st.controlled === 'afrah') {
@@ -377,7 +391,7 @@ class Game {
     const code = e.code;
     this.input.keys[code] = false;
     const st = this.state, ui = this.ui;
-    if (ui.notebookOpen) return;
+    if (ui.notebookOpen) { if (code === 'KeyE') ui.pauseDecipher(); return; }
     if (ui.timing.active && code === 'KeyE') { ui.timingKey(false); return; }
     if (code === 'KeyQ') {
       if (this.listening) {
@@ -555,6 +569,7 @@ class Game {
     this.time += realDt;
     this.ui.update(realDt);
     const ui = this.ui, st = this.state;
+    if (ui.notebookOpen && this.input.keys.KeyE) ui.tickDecipher(realDt);
     st.pausedByModal = !!(ui.notebookOpen || ui.choiceActive || ui.photoActive || this.paused || !document.getElementById('screen-settings').classList.contains('hidden'));
     const simActive = this.mode === 'playing' && !st.pausedByModal && !this.cine && st.freeplay;
     const simDt = simActive ? realDt : 0;
@@ -621,8 +636,27 @@ class Game {
     else if (this.mode === 'title' || this.mode === 'end' || this.mode === 'keptback') { ui.setPrompt(null); if (this.mode !== 'playing') ui.setStatusLines([]); }
     // screen effects
     this.applyScreenFx(realDt);
+    this.touch.update();
+    if (this.lite) this.limitLights();
     this.renderer.render(this.scene, this.camera);
     requestAnimationFrame(tt => this.loop(tt));
+  }
+
+  // LITE graphics: every visible lamp costs shader time on every pixel, even at zero intensity, and some phones
+  // cannot compile a shader with all of them. Keep only the nearest few. The count stays fixed so shaders are not rebuilt.
+  limitLights() {
+    const lamps = [];
+    const walk = o => {
+      if (o.isPointLight && o !== this.torchLight && o !== this.camLight) { lamps.push(o); return; }
+      if (o.visible) for (const c of o.children) walk(c);
+    };
+    walk(this.scene);
+    if (this.lite) {
+      const eye = this.camera.position, p = this._lampPos || (this._lampPos = new THREE.Vector3());
+      for (const l of lamps) l._rank = l.intensity > 0 ? l.getWorldPosition(p).distanceTo(eye) - l.distance : Infinity;
+      lamps.sort((a, b) => (a._rank === b._rank ? 0 : a._rank - b._rank));
+    }
+    lamps.forEach((l, i) => { l.visible = !this.lite || i < LITE_LIGHTS; });
   }
 
   toggleTorch() {

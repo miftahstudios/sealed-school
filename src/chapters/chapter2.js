@@ -256,6 +256,7 @@ export class Chapter2 extends ChapterBase {
     let fwd = 0;
     if (keys.KeyW || keys.ArrowUp || keys.KeyD) fwd += 1;
     if (keys.KeyS || keys.ArrowDown || keys.KeyA) fwd -= 1;
+    if (g.input.move) fwd += g.input.move.f;
     const cam = g.camera;
     if (vs.dip > 0) {
       vs.dip -= simDt;

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>THE SEALED SCHOOL</title>
   <link rel="stylesheet" href="src/style.css">
   <script type="importmap">
@@ -84,6 +84,7 @@
           <button id="btn-continue" class="btn">CONTINUE</button>
           <button id="btn-title-settings" class="btn">SETTINGS</button>
         </div>
+        <p class="title-small touch-only">Turn your phone sideways for the best view.</p>
         <p class="title-small">Headphones recommended. No soundtrack. Only the school.</p>
       </div>
     </div>
@@ -138,7 +139,8 @@
         </div>
         <div class="nb-footer">
           <div id="nb-inventory"></div>
-          <div class="nb-keys">J close · W/S select · E decipher</div>
+          <div class="nb-keys kb-only">J close · W/S select · E decipher</div>
+          <div class="nb-touch touch-only"><button id="btn-nb-decipher" type="button" class="btn">HOLD TO DECIPHER</button><button id="btn-nb-close" type="button" class="btn primary">CLOSE</button></div>
         </div>
       </div>
     </div>
@@ -148,7 +150,19 @@
         <div class="panel-kicker">PAUSED</div>
         <h2>The Sealed School</h2>
         <div class="row"><button id="btn-resume" class="btn primary">RESUME</button><button id="btn-pause-settings" class="btn">SETTINGS</button><button id="btn-pause-title" class="btn">TITLE</button></div>
-        <div class="controls-grid">
+        <div class="controls-grid touch-only">
+          <div><kbd>Left side</kbd> drag to move</div>
+          <div><kbd>Right side</kbd> drag to look</div>
+          <div><kbd>USE</kbd> interact / pick up / open / hide</div>
+          <div><kbd>RUN</kbd> <kbd>CROUCH</kbd> tap on, tap off</div>
+          <div><kbd>SWAP</kbd> swap sister</div>
+          <div><kbd>TORCH</kbd> Mariam: hold 2 s to wind</div>
+          <div><kbd>CAMERA</kbd> <kbd>MIC</kbd> Afrah's equipment: tap</div>
+          <div><kbd>LISTEN</kbd> Mariam: hold (max 6 s)</div>
+          <div><kbd>STAY</kbd> <kbd>FOLLOW</kbd> tell your sister to wait or come</div>
+          <div><kbd>BANDAGE</kbd> appears when a sister is cut</div>
+        </div>
+        <div class="controls-grid kb-only">
           <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</div>
           <div><kbd>Mouse</kbd> look</div>
           <div><kbd>Shift</kbd> sprint</div>
@@ -174,6 +188,7 @@
         <div class="setting-row"><label>Subtitles</label><div class="segmented" id="set-subtitles"><button data-v="on">ON</button><button data-v="off">OFF</button></div></div>
         <div class="setting-row"><label>Subtitle size</label><div class="segmented" id="set-subsize"><button data-v="small">SMALL</button><button data-v="medium">MEDIUM</button><button data-v="large">LARGE</button></div></div>
         <div class="setting-row"><label>Timing-bar difficulty</label><div class="segmented" id="set-difficulty"><button data-v="relaxed">RELAXED</button><button data-v="standard">STANDARD</button><button data-v="brutal">BRUTAL</button></div></div>
+        <div class="setting-row"><label>Graphics (LITE runs faster)</label><div class="segmented" id="set-graphics"><button data-v="FULL">FULL</button><button data-v="LITE">LITE</button></div></div>
         <div class="setting-row"><label for="set-volume">Master volume</label><input id="set-volume" type="range" min="0" max="100" value="80"></div>
         <p id="setting-note" class="setting-note">REDUCED: no screen shake, sting volume capped at 50%, PEEK scares held 0.5 s longer, and a fade replaces the S-05 strobe.</p>
         <div class="row"><button id="btn-settings-close" class="btn primary">CLOSE</button></div>
