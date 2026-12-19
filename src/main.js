@@ -251,6 +251,7 @@ class Game {
     this.resetRuntimeForNew();
     this.time = 0;
     this.ui.updateSettingsUI(this.state.settings);
+    this.ui.showScreen('hud', true);
     this.loadChapter('prologue', {});
   }
   onContinue() {
@@ -258,6 +259,7 @@ class Game {
     if (!snap) { this.ui.toast('No save found.'); return; }
     this.audio.init(); this.audio.resume();
     this.ui.showScreen('title', false); this.ui.showScreen('kept', false); this.ui.showScreen('end', false); this.ui.showScreen('loading', false);
+    this.ui.showScreen('hud', true);
     this.resetRuntimeForNew();
     const prefs = this.save.loadPrefs();
     const base = defaultState(prefs || snap.settings || {});
